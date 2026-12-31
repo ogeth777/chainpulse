@@ -42,3 +42,44 @@ async function loadCoin() {
   }
 }
 loadCoin();
+
+/* ChainPulse Web3 motion: scroll reveal + cursor glow/tilt (animation only) */
+(function () {
+  try {
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var fine = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+    if (!reduced && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          var t = en.target;
+          t.classList.add('in');
+          setTimeout(function () { t.style.transitionDelay = ''; t.classList.remove('reveal', 'in'); }, 1400);
+          io.unobserve(t);
+        });
+      }, { threshold: 0.08 });
+      var ri = 0;
+      document.querySelectorAll('.section, .card, .panel, .tblwrap, .stats .stat').forEach(function (el) {
+        el.classList.add('reveal');
+        el.style.transitionDelay = ((ri++ % 5) * 70) + 'ms';
+        io.observe(el);
+      });
+    }
+    var lastTilt = null;
+    document.addEventListener('pointermove', function (e) {
+      var el = e.target && e.target.closest ? e.target.closest('.card, .panel, .stats .stat') : null;
+      if (lastTilt && lastTilt !== el) { lastTilt.style.setProperty('--rx', '0deg'); lastTilt.style.setProperty('--ry', '0deg'); lastTilt = null; }
+      if (!el) return;
+      var r = el.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      var px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      el.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+      el.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+      if (fine && !reduced && (el.classList.contains('card') || el.classList.contains('stat'))) {
+        el.style.setProperty('--ry', ((px - 0.5) * 7).toFixed(2) + 'deg');
+        el.style.setProperty('--rx', ((0.5 - py) * 6).toFixed(2) + 'deg');
+        lastTilt = el;
+      }
+    }, { passive: true });
+  } catch (e) {}
+})();

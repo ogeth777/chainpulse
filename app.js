@@ -63,9 +63,38 @@ const SAMPLE_OVERVIEW = {
   sources: { coinlore: 'sample', fearGreed: 'sample', defillama: 'sample', dexscreener: 'sample' }
 };
 function coinLink(c) { return '/coin.html?id=' + encodeURIComponent(c.id || ''); }
+function animateCount(el, text, delay) {
+  const finalText = String(text);
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const m = finalText.match(/^([^0-9+\-]*)([0-9][0-9,]*\.?[0-9]*)(.*)$/);
+  if (reduced || !m) { el.textContent = finalText; return; }
+  const target = parseFloat(m[2].replace(/,/g, ''));
+  if (!Number.isFinite(target)) { el.textContent = finalText; return; }
+  const prefix = m[1], suffix = m[3], raw = m[2];
+  const hasComma = raw.indexOf(',') !== -1;
+  const decimals = hasComma ? 0 : ((raw.split('.')[1] || '').length);
+  const fmt = (v) => hasComma ? Math.round(v).toLocaleString('en-US') : v.toFixed(decimals);
+  const dur = 1500;
+  const start = performance.now() + (delay || 0);
+  function frame(now) {
+    if (now < start) { requestAnimationFrame(frame); return; }
+    const p = Math.min(1, (now - start) / dur);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = prefix + fmt(target * eased) + suffix;
+    if (p < 1) requestAnimationFrame(frame);
+    else el.textContent = finalText;
+  }
+  requestAnimationFrame(frame);
+}
 function renderOverview(d, isSample) {
   const g = d.global || {};
-  const set = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+  let statIdx = 0;
+  const set = (id, text) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (id.indexOf('stat-') === 0 && id !== 'stat-mcap-sub') animateCount(el, text, (statIdx++) * 130);
+    else el.textContent = text;
+  };
   set('stat-mcap', fmtUsd(g.marketCapUsd));
   set('stat-mcap-sub', 'total market cap' + (g.marketCapChange24h != null ? ' (' + (g.marketCapChange24h >= 0 ? '+' : '') + Number(g.marketCapChange24h).toFixed(2) + '% 24h)' : ''));
   set('stat-vol', fmtUsd(g.volume24hUsd));
@@ -141,7 +170,7 @@ if ('IntersectionObserver' in window) {
       if (!en.isIntersecting) return;
       const t = en.target;
       t.classList.add('in');
-      setTimeout(() => { t.style.transitionDelay = '0ms'; }, 1000);
+      setTimeout(() => { t.style.transitionDelay = ''; t.classList.remove('reveal', 'in'); }, 1400);
       io.unobserve(t);
     });
   }, { threshold: 0.08 });
@@ -152,12 +181,27 @@ if ('IntersectionObserver' in window) {
     io.observe(el);
   });
 }
+const cpFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+const cpReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cpLastTilt = null;
 document.addEventListener('pointermove', (e) => {
   const el = e.target && e.target.closest ? e.target.closest('.card, .panel, .stats .stat') : null;
+  if (cpLastTilt && cpLastTilt !== el) {
+    cpLastTilt.style.setProperty('--rx', '0deg');
+    cpLastTilt.style.setProperty('--ry', '0deg');
+    cpLastTilt = null;
+  }
   if (!el) return;
   const r = el.getBoundingClientRect();
   if (!r.width || !r.height) return;
-  el.style.setProperty('--mx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
-  el.style.setProperty('--my', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
+  const px = (e.clientX - r.left) / r.width;
+  const py = (e.clientY - r.top) / r.height;
+  el.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+  el.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+  if (cpFinePointer && !cpReducedMotion && (el.classList.contains('card') || el.classList.contains('stat'))) {
+    el.style.setProperty('--ry', ((px - 0.5) * 7).toFixed(2) + 'deg');
+    el.style.setProperty('--rx', ((0.5 - py) * 6).toFixed(2) + 'deg');
+    cpLastTilt = el;
+  }
 }, { passive: true });
 loadOverview();
