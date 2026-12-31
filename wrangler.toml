@@ -1,0 +1,18 @@
+name = "chainpulse"
+main = "worker.js"
+compatibility_date = "2026-12-31"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+preview_urls = false
+
+[[routes]]
+pattern = "chainpulseee.lol"
+custom_domain = true
+
+[[routes]]
+pattern = "www.chainpulseee.lol"
+custom_domain = true
+
+[[routes]]
+pattern = "api.chainpulseee.lol"
+custom_domain = true
