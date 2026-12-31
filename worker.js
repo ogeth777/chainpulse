@@ -155,10 +155,23 @@ async function getProtocol(slug) {
 function mapPair(p) { return { chainId: p.chainId, dexId: p.dexId, url: p.url, symbol: p.baseToken?.symbol, name: p.baseToken?.name, tokenAddress: p.baseToken?.address, quoteSymbol: p.quoteToken?.symbol, priceUsd: num(parseFloat(p.priceUsd)), change24h: num(p.priceChange?.h24), volume24h: num(p.volume?.h24), liquidityUsd: num(p.liquidity?.usd), marketCap: num(p.marketCap), fdv: num(p.fdv) }; }
 async function dexSearch(query) {
   const q = String(query || '').trim();
-  if (q) { const d = await fetchJson('https://api.dexscreener.com/latest/dex/search?q=' + encodeURIComponent(q), 60000); return { mode: 'search', query: q, pairs: (d.pairs || []).slice(0, 30).map(mapPair) }; }
-  const d = await fetchJson('https://api.dexscreener.com/token-boosts/latest/v1', 60000);
-  const boosts = (Array.isArray(d) ? d : []).slice(0, 12).map((b) => ({ chainId: b.chainId, tokenAddress: b.tokenAddress, amount: num(b.amount), icon: b.icon || null, description: (b.description || '').slice(0, 160), url: b.url || null }));
-  return { mode: 'boosts', query: '', pairs: [], boosts };
+  if (q) {
+    const d = await fetchJson('https://api.dexscreener.com/latest/dex/search?q=' + encodeURIComponent(q), 60000);
+    return { mode: 'search', query: q, pairs: (d.pairs || []).slice(0, 30).map(mapPair) };
+  }
+  let d, boostSource = 'latest';
+  try {
+    d = await fetchJson('https://api.dexscreener.com/token-boosts/latest/v1', 60000);
+  } catch (latestError) {
+    boostSource = 'top';
+    d = await fetchJson('https://api.dexscreener.com/token-boosts/top/v1', 60000);
+  }
+  const boosts = (Array.isArray(d) ? d : []).slice(0, 12).map((b) => ({
+    chainId: b.chainId, tokenAddress: b.tokenAddress,
+    amount: num(b.amount ?? b.totalAmount), icon: b.icon || null,
+    description: (b.description || '').slice(0, 160), url: b.url || null
+  }));
+  return { mode: 'boosts', query: '', source: boostSource, pairs: [], boosts };
 }
 async function getOverview() {
   const settled = await Promise.allSettled([getGlobal(), getTopTickers(10), getFearGreed(14), getProtocolsTop(8), getChainsTop(6), dexSearch(''), getTopTickers(50)]);
