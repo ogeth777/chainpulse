@@ -1,0 +1,42 @@
+name: Build ChainPulse Worker
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "worker.js"
+      - "src/**"
+      - "package.json"
+      - "wrangler.toml"
+      - ".github/workflows/build-cloudflare-worker.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install pinned dependencies
+        run: npm install --no-audit --no-fund
+      - name: Bundle Cloudflare Worker
+        run: npm run build
+      - name: Verify DNA adapter is bundled
+        run: |
+          test -s dist/worker.js
+          grep -q "cloudflare-adapter" dist/worker.js
+          grep -q "DNA_API_KEY" dist/worker.js
+      - name: Upload deployable Worker bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: chainpulse-cloudflare-worker
+          path: dist/worker.js
+          if-no-files-found: error
+          retention-days: 7

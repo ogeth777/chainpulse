@@ -23,6 +23,7 @@ The production runtime is the Cloudflare Worker `chainpulse`. This repository is
 - Fear & Greed sentiment and history
 - Browser-local watchlist
 - REST API and six MCP tools without an API key
+- D3 DNA request enforcement middleware on all three production hostnames
 
 ## Data sources
 
@@ -35,22 +36,37 @@ CoinLore public API commercial use requires visible attribution. Keep the visibl
 
 ## Repository layout
 
-- `worker.js` — complete Cloudflare Worker runtime. It includes the static asset map in `const A` and serves both HTML and API routes.
+- `worker.js` — complete ChainPulse origin Worker. It includes the static asset map in `const A` and serves both HTML and API routes.
+- `src/index.js` — D3 DNA wrapper around the existing Worker. The ChainPulse handler itself remains unchanged.
 - Root HTML, CSS and JavaScript files — readable copies of pages embedded in `worker.js`.
 - `agent.json`, `openapi.json`, `llms.txt`, `robots.txt`, `sitemap.xml` — discovery and search metadata.
 - `skills/chainpulse/SKILL.md` — AI-agent integration instructions.
 - `api/` — legacy Vercel route adapters retained for reference; they are not used by the Cloudflare production Worker.
 
-When changing a page or public discovery file, update both its root file and the matching entry in `const A` inside `worker.js`. The Worker serves the embedded copy.
+When changing a page or public discovery file, update both its root file and the matching entry in `const A` inside `worker.js`. The Worker serves the embedded copy. The D3 wrapper is kept separately in `src/index.js`.
+
+## D3 DNA setup
+
+The Cloudflare Worker uses the official `@d3-inc/d3-dna-cloudflare-adapter` package (pinned to 0.13.0). It wraps the existing Worker and does not replace the site, REST API, or MCP implementation.
+
+After deploying the wrapper, add the organization key in Cloudflare as a Worker secret named `DNA_API_KEY`. Never place the key in `wrangler.toml`, source files, GitHub, or `[vars]`.
+
+CLI alternative:
+
+```bash
+npx wrangler secret put DNA_API_KEY
+```
+
+The adapter defaults to fail-open. If `DNA_API_KEY` is absent, it passes traffic through without enforcement; adding the secret activates DNA. A response header `x-d3-edge` identifies the decision mode. Set the key only after the wrapper is deployed.
 
 ## Deploy to Cloudflare
 
 Requirements: Node.js and Wrangler.
 
 ```bash
-npm install --global wrangler
-wrangler login
-wrangler deploy
+npm install
+npx wrangler login
+npm run deploy
 ```
 
 The `wrangler.toml` file configures the Worker and its three custom domains:
@@ -58,7 +74,7 @@ The `wrangler.toml` file configures the Worker and its three custom domains:
 - `www.chainpulseee.lol`
 - `api.chainpulseee.lol`
 
-No application secrets or API keys are required for the currently configured public data sources.
+The GitHub Actions workflow `Build ChainPulse Worker` builds a bundled Worker artifact for direct Cloudflare upload and verifies the npm adapter is bundled.
 
 ## API routes
 

@@ -1,0 +1,16 @@
+{
+  "name": "chainpulse-cloudflare",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/index.js --bundle --platform=browser --format=esm --target=es2022 --outfile=dist/worker.js",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@d3-inc/d3-dna-cloudflare-adapter": "0.13.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.0",
+    "wrangler": "4.173.1"
+  }
+}
