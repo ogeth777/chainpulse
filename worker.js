@@ -27,7 +27,7 @@ function mapTicker(t) {
 }
 async function getGlobal() {
   const g = await fetchJson('https://api.coinpaprika.com/v1/global', 60000);
-  return { marketCapUsd: num(g.market_cap_usd), volume24hUsd: num(g.volume_24h_usd), btcDominance: num(g.btc_dominance_percentage), currencies: num(g.cryptocurrencies_number), marketCapChange24h: num(g.market_cap_change_24h), updatedAt: g.last_updated ? new Date(g.last_updated * 1000).toISOString() : null };
+  return { marketCapUsd: num(g.market_cap_usd), volume24hUsd: num(g.volume_24h_usd), btcDominance: num(g.bitcoin_dominance_percentage ?? g.btc_dominance_percentage), currencies: num(g.cryptocurrencies_number), marketCapChange24h: num(g.market_cap_change_24h), updatedAt: g.last_updated ? new Date(g.last_updated * 1000).toISOString() : null };
 }
 async function getTopTickers(limit = 10) {
   const n = Math.min(Math.max(parseInt(limit, 10) || 10, 1), 100);
