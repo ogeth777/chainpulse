@@ -35,7 +35,7 @@ async function getTopTickers(limit = 10) {
   return (Array.isArray(rows) ? rows : []).map(mapTicker);
 }
 async function getCoinsPage(page = 1, size = 25) {
-  const all = await getTopTickers(100);
+  const all = await getTopTickers(50);
   const sz = Math.min(Math.max(parseInt(size, 10) || 25, 5), 100);
   const pages = Math.max(1, Math.ceil(all.length / sz));
   const p = Math.min(Math.max(parseInt(page, 10) || 1, 1), pages);
@@ -108,7 +108,7 @@ async function dexSearch(query) {
   return { mode: 'boosts', query: '', pairs: [], boosts };
 }
 async function getOverview() {
-  const settled = await Promise.allSettled([getGlobal(), getTopTickers(10), getFearGreed(14), getProtocolsTop(8), getChainsTop(6), dexSearch(''), getTopTickers(100)]);
+  const settled = await Promise.allSettled([getGlobal(), getTopTickers(10), getFearGreed(14), getProtocolsTop(8), getChainsTop(6), dexSearch(''), getTopTickers(50)]);
   const val = (i, fb) => (settled[i].status === 'fulfilled' ? settled[i].value : fb);
   const dex = val(5, { boosts: [] });
   const fg = val(2, { current: null, history: [] });
