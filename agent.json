@@ -1,0 +1,34 @@
+{
+  "name": "ChainPulse",
+  "description": "Live crypto market intelligence for humans and AI agents.",
+  "url": "https://chainpulseee.lol",
+  "version": "1.0.0",
+  "capabilities": {
+    "rest": {
+      "base_url": "https://api.chainpulseee.lol",
+      "endpoints": [
+        "/api/overview",
+        "/api/coins",
+        "/api/coin",
+        "/api/defi",
+        "/api/protocol",
+        "/api/dex",
+        "/api/sentiment"
+      ]
+    },
+    "mcp": {
+      "url": "https://api.chainpulseee.lol/api/mcp",
+      "transport": "streamable-http",
+      "tools": [
+        "market_overview",
+        "coin_search",
+        "coin_detail",
+        "defi_leaderboard",
+        "fear_greed",
+        "dex_search"
+      ]
+    }
+  },
+  "documentation": "https://chainpulseee.lol/llms.txt",
+  "skill": "https://chainpulseee.lol/skills/chainpulse/SKILL.md"
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://modelcontextprotocol.io/schemas/server-card.json",
+  "serverInfo": {
+    "name": "ChainPulse",
+    "title": "ChainPulse Crypto Market Intelligence",
+    "version": "1.0.0",
+    "description": "Live crypto prices, DeFi TVL, DEX pair data and Fear & Greed sentiment."
+  },
+  "transport": {
+    "type": "streamable-http",
+    "url": "https://api.chainpulseee.lol/api/mcp"
+  },
+  "authentication": {
+    "required": false
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "documentation": "https://chainpulseee.lol/llms.txt"
+}

@@ -31,14 +31,14 @@ async function loadCoin() {
       kv('1h change', pctText(c.change1h)) + kv('24h change', pctText(c.change24h)) + kv('7d change', pctText(c.change7d)) + kv('30d change', pctText(c.change30d)) +
       kv('Circulating supply', fmtInt(c.circulatingSupply)) + kv('Total supply', fmtInt(c.totalSupply)) + kv('Max supply', c.maxSupply != null ? fmtInt(c.maxSupply) : 'No cap (∞)') +
       kv('ATH price', fmtUsd(c.athPrice)) + kv('From ATH', c.percentFromAth != null ? Number(c.percentFromAth).toFixed(1) + '%' : '—') +
-      kv('Hash algorithm', c.hashAlgorithm || '—') + kv('Status', c.isActive ? 'Active' : 'Inactive / unknown') +
+      kv('Hash algorithm', c.hashAlgorithm || '—') + kv('Status', c.isActive == null ? '—' : (c.isActive ? 'Active' : 'Inactive')) +
       '</div>' +
       (c.tags && c.tags.length ? '<div style="margin-top:20px">' + c.tags.map((t) => '<span class="pilltag">' + esc(t) + '</span>').join('') + '</div>' : '') +
       '<div class="cta">' + links.map((l) => '<a class="btn small" href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(l[0]) + ' ↗</a>').join('') + '<button class="btn small" id="wl-toggle" type="button">' + (inWl ? 'In watchlist ✓' : 'Add to watchlist') + '</button></div>';
     const btn = $('#wl-toggle');
     if (btn) btn.addEventListener('click', () => { let list = []; try { list = JSON.parse(localStorage.getItem(wlKey) || '[]'); } catch (e) {} if (list.includes(c.id)) { list = list.filter((x) => x !== c.id); btn.textContent = 'Add to watchlist'; } else { list.push(c.id); btn.textContent = 'In watchlist ✓'; } try { localStorage.setItem(wlKey, JSON.stringify(list)); } catch (e) {} });
   } catch (e) {
-    root.innerHTML = '<div class="empty">Could not load “' + esc(id) + '” right now.<br>The id may be invalid (ids look like <code>btc-bitcoin</code>), or live data is temporarily unavailable.<br><a class="btn" href="/coins.html" style="margin-top:14px">Browse coins</a></div>';
+    root.innerHTML = '<div class="empty">Could not load “' + esc(id) + '” right now.<br>The id may be invalid (CoinLore IDs are numeric, e.g. <code>90</code>), or live data is temporarily unavailable.<br><a class="btn" href="/coins.html" style="margin-top:14px">Browse coins</a></div>';
   }
 }
 loadCoin();

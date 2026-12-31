@@ -1,0 +1,164 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ChainPulse API",
+    "version": "1.0.0",
+    "description": "Public normalized crypto market data API. Values are delayed snapshots; not executable quotes."
+  },
+  "servers": [
+    {
+      "url": "https://api.chainpulseee.lol"
+    }
+  ],
+  "paths": {
+    "/api/overview": {
+      "get": {
+        "summary": "Market overview",
+        "responses": {
+          "200": {
+            "description": "Market overview JSON"
+          }
+        }
+      }
+    },
+    "/api/coins": {
+      "get": {
+        "summary": "Coin list or search",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Coin data"
+          }
+        }
+      }
+    },
+    "/api/coin": {
+      "get": {
+        "summary": "Coin details",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Coin details"
+          }
+        }
+      }
+    },
+    "/api/defi": {
+      "get": {
+        "summary": "DeFi protocols, chains and categories by TVL",
+        "responses": {
+          "200": {
+            "description": "DeFi data"
+          }
+        }
+      }
+    },
+    "/api/protocol": {
+      "get": {
+        "summary": "Protocol details",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Protocol data"
+          }
+        }
+      }
+    },
+    "/api/dex": {
+      "get": {
+        "summary": "DEX pair search",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "DEX pairs"
+          }
+        }
+      }
+    },
+    "/api/sentiment": {
+      "get": {
+        "summary": "Fear and Greed sentiment",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sentiment data"
+          }
+        }
+      }
+    },
+    "/api/mcp": {
+      "get": {
+        "summary": "MCP server info",
+        "responses": {
+          "200": {
+            "description": "MCP server metadata"
+          }
+        }
+      },
+      "post": {
+        "summary": "Stateless JSON-RPC MCP endpoint",
+        "responses": {
+          "200": {
+            "description": "JSON-RPC response"
+          }
+        }
+      }
+    }
+  }
+}

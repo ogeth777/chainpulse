@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>For agents — ChainPulse</title>
 <meta name="description" content="Connect AI agents to ChainPulse: REST endpoints and an MCP server with six live crypto market-data tools. Free, no API key.">
-<link rel="canonical" href="https://chainpulse.vercel.app/agents.html">
+<link rel="canonical" href="https://chainpulseee.lol/agents.html">
 <meta name="robots" content="index, follow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='10' height='10' rx='3' fill='%2322d3ee'/%3E%3Crect x='18' y='4' width='10' height='10' rx='3' fill='%23818cf8'/%3E%3Crect x='4' y='18' width='10' height='10' rx='3' fill='%23a78bfa'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,18 +22,18 @@
   <section class="page-head">
     <p class="eyebrow">For agents &amp; developers</p>
     <h1>Same live data, machine-readable</h1>
-    <p>Everything on this site is available over REST and MCP. No API key on the free tier. Responses are normalized JSON (USD) from CoinPaprika, DefiLlama, DexScreener and alternative.me, briefly cached.</p>
+    <p>Everything on this site is available over REST and MCP. No API key on the free tier. Responses are normalized JSON (USD) from CoinLore, DefiLlama, DexScreener and alternative.me, briefly cached.</p>
   </section>
   <section class="section">
     <h2>MCP server</h2>
     <p class="sub">Stateless JSON-RPC 2.0 over HTTP POST. A GET on the endpoint returns server info and tool names.</p>
     <div class="panel" style="margin-top:0">
       <p class="hint">Endpoint</p>
-      <pre class="out"><code>POST https://chainpulse.vercel.app/api/mcp</code></pre>
+      <pre class="out"><code>POST https://api.chainpulseee.lol/api/mcp</code></pre>
       <p class="hint" style="margin-top:14px">Tools</p>
       <div class="item"><span class="lbl">market_overview</span><span class="dtl">Global stats, top coins, gainers/losers, Fear &amp; Greed, top protocols/chains, trending DEX boosts.</span></div>
-      <div class="item"><span class="lbl">coin_search</span><span class="pts">query</span><span class="dtl">Search coins by name or symbol; returns CoinPaprika ids for coin_detail.</span></div>
-      <div class="item"><span class="lbl">coin_detail</span><span class="pts">id</span><span class="dtl">Price, changes, supply, ATH, links and 30-day history for one coin (e.g. btc-bitcoin).</span></div>
+      <div class="item"><span class="lbl">coin_search</span><span class="pts">query</span><span class="dtl">Search coins by name or symbol; returns numeric CoinLore IDs for coin_detail.</span></div>
+      <div class="item"><span class="lbl">coin_detail</span><span class="pts">id</span><span class="dtl">Price, 1h/24h/7d changes, market cap, volume, supply, ATH, 30-day daily close history and project links for a coin (e.g. id 90).</span></div>
       <div class="item"><span class="lbl">defi_leaderboard</span><span class="pts">limit?</span><span class="dtl">Top DeFi protocols by TVL plus top chains.</span></div>
       <div class="item"><span class="lbl">fear_greed</span><span class="pts">limit?</span><span class="dtl">Current Fear &amp; Greed value and history.</span></div>
       <div class="item"><span class="lbl">dex_search</span><span class="pts">query?</span><span class="dtl">Live DEX pairs for a token, or trending boosts when empty.</span></div>
@@ -41,13 +41,13 @@
       <pre class="out"><code>{
   "mcpServers": {
     "chainpulse": {
-      "url": "https://chainpulse.vercel.app/api/mcp",
+      "url": "https://api.chainpulseee.lol/api/mcp",
       "transport": "http"
     }
   }
 }</code></pre>
       <p class="hint">Quick check with curl</p>
-      <pre class="out"><code>curl -s https://chainpulse.vercel.app/api/mcp -X POST -H 'content-type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'</code></pre>
+      <pre class="out"><code>curl -s https://api.chainpulseee.lol/api/mcp -X POST -H 'content-type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'</code></pre>
     </div>
   </section>
   <section class="section">
@@ -56,7 +56,7 @@
     <div class="panel" style="margin-top:0">
       <div class="item"><span class="lbl"><code>GET /api/overview</code></span><span class="dtl">Everything on the homepage in one payload.</span></div>
       <div class="item"><span class="lbl"><code>GET /api/coins?page=1&size=25</code></span><span class="dtl">Paginated top coins; add ?q=bitcoin to search.</span></div>
-      <div class="item"><span class="lbl"><code>GET /api/coin?id=btc-bitcoin</code></span><span class="dtl">Coin detail + 30-day history.</span></div>
+      <div class="item"><span class="lbl"><code>GET /api/coin?id=90</code></span><span class="dtl">Coin detail: current price, market cap, volume, percentage changes, supply, ATH, 30-day history and project links.</span></div>
       <div class="item"><span class="lbl"><code>GET /api/defi?limit=100</code></span><span class="dtl">Protocols, chains and TVL by category.</span></div>
       <div class="item"><span class="lbl"><code>GET /api/protocol?slug=lido</code></span><span class="dtl">Protocol TVL history and chain breakdown.</span></div>
       <div class="item"><span class="lbl"><code>GET /api/dex?q=PEPE</code></span><span class="dtl">DEX pairs for a token; no q = trending boosts.</span></div>
@@ -78,6 +78,7 @@
 <footer>
   <div><strong>ChainPulse</strong><span>Live market data, agent-readable.</span></div>
   <nav><a href="/coins.html">Coins</a><a href="/defi.html">DeFi</a><a href="/dex.html">DEX</a><a href="/sentiment.html">Sentiment</a><a href="/watchlist.html">Watchlist</a><a href="/llms.txt">llms.txt</a><a href="/agent.json">agent.json</a><a href="/.well-known/mcp/server-card.json">MCP server card</a></nav>
+<p class="hint" style="text-align:center;margin:10px 0">Data provided by <a href="https://www.coinlore.com/" target="_blank" rel="noopener">CoinLore</a>.</p>
 </footer>
 <script src="/app.js" defer></script>
 </body>

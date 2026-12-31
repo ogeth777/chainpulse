@@ -32,19 +32,19 @@ const SAMPLE_OVERVIEW = {
   fearGreed: { value: 38, label: 'Fear', date: null },
   fearGreedHistory: [52, 48, 44, 39, 35, 41, 38].map((value) => ({ value, label: '', date: null })),
   topCoins: [
-    { id: 'btc-bitcoin', name: 'Bitcoin', symbol: 'BTC', rank: 1, price: 97400, change24h: 1.24, change7d: 4.1, marketCap: 1920000000000 },
-    { id: 'eth-ethereum', name: 'Ethereum', symbol: 'ETH', rank: 2, price: 3410, change24h: 2.08, change7d: 6.3, marketCap: 410000000000 },
-    { id: 'xrp-xrp', name: 'XRP', symbol: 'XRP', rank: 3, price: 2.31, change24h: -0.84, change7d: 9.2, marketCap: 133000000000 },
+    { id: '90', name: 'Bitcoin', symbol: 'BTC', rank: 1, price: 97400, change24h: 1.24, change7d: 4.1, marketCap: 1920000000000 },
+    { id: '80', name: 'Ethereum', symbol: 'ETH', rank: 2, price: 3410, change24h: 2.08, change7d: 6.3, marketCap: 410000000000 },
+    { id: '58', name: 'XRP', symbol: 'XRP', rank: 3, price: 2.31, change24h: -0.84, change7d: 9.2, marketCap: 133000000000 },
     { id: 'sol-solana', name: 'Solana', symbol: 'SOL', rank: 4, price: 214, change24h: 3.41, change7d: -2.2, marketCap: 104000000000 },
     { id: 'bnb-bnb', name: 'BNB', symbol: 'BNB', rank: 5, price: 695, change24h: 0.62, change7d: 1.8, marketCap: 100000000000 }
   ],
   gainers: [
     { id: 'sol-solana', name: 'Solana', symbol: 'SOL', price: 214, change24h: 3.41, marketCap: 104000000000 },
-    { id: 'eth-ethereum', name: 'Ethereum', symbol: 'ETH', price: 3410, change24h: 2.08, marketCap: 410000000000 },
-    { id: 'btc-bitcoin', name: 'Bitcoin', symbol: 'BTC', price: 97400, change24h: 1.24, marketCap: 1920000000000 }
+    { id: '80', name: 'Ethereum', symbol: 'ETH', price: 3410, change24h: 2.08, marketCap: 410000000000 },
+    { id: '90', name: 'Bitcoin', symbol: 'BTC', price: 97400, change24h: 1.24, marketCap: 1920000000000 }
   ],
   losers: [
-    { id: 'xrp-xrp', name: 'XRP', symbol: 'XRP', price: 2.31, change24h: -0.84, marketCap: 133000000000 },
+    { id: '58', name: 'XRP', symbol: 'XRP', price: 2.31, change24h: -0.84, marketCap: 133000000000 },
     { id: 'ada-cardano', name: 'Cardano', symbol: 'ADA', price: 0.98, change24h: -1.92, marketCap: 34000000000 }
   ],
   topProtocols: [
@@ -60,7 +60,7 @@ const SAMPLE_OVERVIEW = {
   trendingDex: [
     { chainId: 'solana', tokenAddress: 'sample', amount: 300, description: 'Sample boosted token on Solana. Live boosts load from DexScreener.', url: null }
   ],
-  sources: { coinpaprika: 'sample', fearGreed: 'sample', defillama: 'sample', dexscreener: 'sample' }
+  sources: { coinlore: 'sample', fearGreed: 'sample', defillama: 'sample', dexscreener: 'sample' }
 };
 function coinLink(c) { return '/coin.html?id=' + encodeURIComponent(c.id || ''); }
 function renderOverview(d, isSample) {
@@ -75,7 +75,7 @@ function renderOverview(d, isSample) {
   const note = document.getElementById('ov-note');
   if (note) {
     if (isSample) note.innerHTML = '<span class="sample-note">Sample snapshot</span> Live API is temporarily unreachable, so this is a labeled sample. Refresh in a moment for live data.';
-    else note.textContent = 'Live data · updated ' + (d.generatedAt ? new Date(d.generatedAt).toLocaleTimeString('en-US') : '') + ' · sources: CoinPaprika, DefiLlama, DexScreener, alternative.me';
+    else note.textContent = 'Live data · updated ' + (d.generatedAt ? new Date(d.generatedAt).toLocaleTimeString('en-US') : '') + ' · sources: CoinLore, DefiLlama, DexScreener, alternative.me';
   }
   const tape = document.getElementById('ticker-tape');
   if (tape && (d.topCoins || []).length) {

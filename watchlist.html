@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Watchlist — ChainPulse</title>
 <meta name="description" content="Your crypto watchlist with live prices — saved privately in your browser.">
-<link rel="canonical" href="https://chainpulse.vercel.app/watchlist.html">
+<link rel="canonical" href="https://chainpulseee.lol/watchlist.html">
 <meta name="robots" content="index, follow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='10' height='10' rx='3' fill='%2322d3ee'/%3E%3Crect x='18' y='4' width='10' height='10' rx='3' fill='%23a78bfa'/%3E%3Csvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,10 +22,10 @@
   <section class="page-head">
     <p class="eyebrow">Your watchlist</p>
     <h1>Coins you follow</h1>
-    <p>Live prices and 24h moves for your coins. The list is stored only in this browser (localStorage) — no account, nothing leaves your device. Add coins from any coin page, or by id below (ids look like <code>btc-bitcoin</code>).</p>
+    <p>Live prices and 24h moves for your coins. The list is stored only in this browser (localStorage) — no account, nothing leaves your device. Add coins from any coin page, or by id below (CoinLore IDs are numeric).</p>
   </section>
   <section class="section" style="margin-top:24px">
-    <form id="wl-form"><div class="row"><input id="wl-add" type="text" placeholder="Coin id, e.g. btc-bitcoin, eth-ethereum, sol-solana" aria-label="Coin id to add"><button class="btn primary small" type="submit">Add coin</button></div></form>
+    <form id="wl-form"><div class="row"><input id="wl-add" type="text" placeholder="Coin id, e.g. 90, 80, 48543" aria-label="Coin id to add"><button class="btn primary small" type="submit">Add coin</button></div></form>
     <p class="note" id="wl-note">Tip: open a coin page and use “Add to watchlist”.</p>
     <div class="panel" style="margin-top:14px"><div id="watchlist-root"><p class="hint">Loading your watchlist…</p></div></div>
   </section>
@@ -33,6 +33,7 @@
 <footer>
   <div><strong>ChainPulse</strong><span>Live market data, agent-readable.</span></div>
   <nav><a href="/coins.html">Coins</a><a href="/defi.html">DeFi</a><a href="/dex.html">DEX</a><a href="/sentiment.html">Sentiment</a><a href="/watchlist.html">Watchlist</a><a href="/llms.txt">llms.txt</a><a href="/agent.json">agent.json</a><a href="/.well-known/mcp/server-card.json">MCP server card</a></nav>
+<p class="hint" style="text-align:center;margin:10px 0">Data provided by <a href="https://www.coinlore.com/" target="_blank" rel="noopener">CoinLore</a>.</p>
 </footer>
 <script src="/watchlist.js" defer></script>
 </body>
