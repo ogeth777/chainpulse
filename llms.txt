@@ -1,0 +1,47 @@
+# ChainPulse
+
+> Live crypto market intelligence for humans and AI agents: top coins by market cap, DeFi protocols and chains by TVL, DEX scanner, Fear & Greed sentiment, and a browser watchlist. English. Free, no API key.
+
+ChainPulse normalizes public market data (CoinPaprika, DefiLlama, DexScreener, alternative.me) into stable JSON over REST and a stateless MCP server, and renders the same data as readable pages for people.
+
+## Pages
+
+- [Home](https://chainpulse.vercel.app/): market overview — global stats, top coins, 24h gainers/losers, sentiment trend, TVL share by chain, top protocols/chains, trending DEX boosts, pricing.
+- [Coins](https://chainpulse.vercel.app/coins.html): top-100 catalog with search and pagination.
+- [Coin detail](https://chainpulse.vercel.app/coin.html?id=btc-bitcoin): price, 30-day history, supply/ATH data, description, tags, project links, add-to-watchlist. Coin ids are CoinPaprika ids (e.g. btc-bitcoin, eth-ethereum).
+- [DeFi](https://chainpulse.vercel.app/defi.html): protocol leaderboard by TVL, TVL by category, chains by TVL. Add ?protocol=<slug> (e.g. ?protocol=lido) for a protocol page with TVL history and chain breakdown.
+- [DEX scanner](https://chainpulse.vercel.app/dex.html): live pairs for any token (price, 24h change, volume, liquidity, market cap); no query lists trending boosted tokens.
+- [Sentiment](https://chainpulse.vercel.app/sentiment.html): Fear & Greed index with 31-day history and BTC dominance.
+- [Watchlist](https://chainpulse.vercel.app/watchlist.html): browser-local watchlist (localStorage) with live prices.
+- [For agents](https://chainpulse.vercel.app/agents.html): API/MCP connection details and examples.
+
+## REST API (JSON, no key)
+
+Base URL: https://chainpulse.vercel.app
+
+- GET /api/overview — global stats, top coins, 24h gainers/losers, Fear & Greed current + 14d history, top protocols/chains, trending DEX boosts, per-source status.
+- GET /api/coins?page=1&size=25 — paginated top coins (size 5–100). Add ?q=bitcoin to search by name/symbol instead (returns results with ids).
+- GET /api/coin?id=btc-bitcoin — coin detail with 30-day close history, links and tags.
+- GET /api/defi?limit=100 — top protocols by TVL, top chains by TVL, TVL totals by category.
+- GET /api/protocol?slug=lido — protocol detail: TVL, 1d/7d change, TVL by chain, long TVL history series.
+- GET /api/dex?q=PEPE — DEX pairs for a token search; no q returns trending boosts.
+- GET /api/sentiment?limit=31 — Fear & Greed current + history, plus global market stats.
+
+Errors: JSON { error, code }. HTTP 400 code invalid_id/invalid_slug for bad parameters; HTTP 502 code upstream when a live source is temporarily unreachable (retry shortly).
+
+## MCP server
+
+- Endpoint: POST https://chainpulse.vercel.app/api/mcp (stateless JSON-RPC 2.0). GET on the endpoint returns server info and tool names.
+- Tools: market_overview, coin_search ({query}), coin_detail ({id}), defi_leaderboard ({limit}), fear_greed ({limit}), dex_search ({query}).
+- Server card: https://chainpulse.vercel.app/.well-known/mcp/server-card.json
+
+## Machine-readable discovery
+
+- https://chainpulse.vercel.app/agent.json — manifest (pages, REST, MCP tools).
+- https://chainpulse.vercel.app/openapi.json — OpenAPI 3 description of the REST API.
+- https://chainpulse.vercel.app/skills/chainpulse/SKILL.md — agent skill instructions.
+- https://chainpulse.vercel.app/sitemap.xml
+
+## Data sources and honesty
+
+CoinPaprika (prices/market caps), DefiLlama (TVL), DexScreener (DEX pairs/boosts), alternative.me (Fear & Greed). Responses are cached briefly. Values are delayed snapshots from those public APIs, in USD — not financial advice. The watchlist is browser-local only (no accounts). Pro/Team pricing on the homepage is a beta waitlist, not a live paid product yet.

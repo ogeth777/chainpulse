@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chainpulse.vercel.app/sitemap.xml

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coins — ChainPulse</title>
+<meta name="description" content="Top 100 cryptocurrencies by market cap with live prices, 24h and 7d changes. Search coins and open detail pages with 30-day history.">
+<link rel="canonical" href="https://chainpulse.vercel.app/coins.html">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='10' height='10' rx='3' fill='%2322d3ee'/%3E%3Crect x='18' y='4' width='10' height='10' rx='3' fill='%23818cf8'/%3E%3Crect x='4' y='18' width='10' height='10' rx='3' fill='%23a78bfa'/%3E%3Crect x='18' y='18' width='10' height='10' rx='3' fill='%23e879f9'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true"></span>ChainPulse</a>
+  <nav><a href="/coins.html">Coins</a><a href="/defi.html">DeFi</a><a href="/dex.html">DEX</a><a href="/sentiment.html">Sentiment</a><a href="/watchlist.html">Watchlist</a><a href="/agents.html">For Agents</a><a class="pill" href="/api/mcp"><span class="dot"></span>MCP live</a></nav>
+</header>
+<main>
+  <section class="page-head">
+    <p class="eyebrow">Coin catalog</p>
+    <h1>Top coins by market cap</h1>
+    <p>Live prices, 24h and 7d changes from CoinPaprika. Search by name or symbol, page through the top 100, and click any coin for its detail page with 30-day history, supply data and project links.</p>
+  </section>
+  <section class="section" style="margin-top:24px">
+    <form id="coins-search-form">
+      <div class="row">
+        <input id="coins-q" type="search" placeholder="Search coins: bitcoin, eth, solana…" aria-label="Search coins">
+        <button class="btn primary small" type="submit">Search</button>
+        <button class="btn small" id="coins-clear" type="button">Clear</button>
+      </div>
+    </form>
+    <div class="tblwrap" style="margin-top:14px"><table>
+      <thead><tr><th class="num">#</th><th>Coin</th><th class="num">Price</th><th class="num">24h</th><th class="num">7d</th><th class="num">Market cap</th></tr></thead>
+      <tbody id="coins-body"><tr><td colspan="6" class="muted">Loading live prices…</td></tr></tbody>
+    </table></div>
+    <div class="row" style="margin-top:14px">
+      <button class="btn small" id="prev-page" type="button">← Previous</button>
+      <span class="muted" id="page-info" style="font-size:0.9rem">Loading…</span>
+      <button class="btn small" id="next-page" type="button">Next →</button>
+    </div>
+  </section>
+</main>
+<footer>
+  <div><strong>ChainPulse</strong><span>Live market data, agent-readable.</span></div>
+  <nav><a href="/coins.html">Coins</a><a href="/defi.html">DeFi</a><a href="/dex.html">DEX</a><a href="/sentiment.html">Sentiment</a><a href="/watchlist.html">Watchlist</a><a href="/llms.txt">llms.txt</a><a href="/agent.json">agent.json</a><a href="/.well-known/mcp/server-card.json">MCP server card</a></nav>
+</footer>
+<script src="/coins.js" defer></script>
+</body>
+</html>

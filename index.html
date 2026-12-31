@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChainPulse — live crypto market intelligence for humans and agents</title>
+<meta name="description" content="Live crypto market data: top coins by market cap, DeFi protocols and chains by TVL, DEX scanner, Fear & Greed index, watchlists — in the browser for humans and via REST + MCP for AI agents. Free, no keys.">
+<link rel="canonical" href="https://chainpulse.vercel.app/">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt — site map for AI agents">
+<link rel="alternate" type="application/json" href="/agent.json" title="agent.json — machine-readable manifest">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='10' height='10' rx='3' fill='%2322d3ee'/%3E%3Crect x='18' y='4' width='10' height='10' rx='3' fill='%23818cf8'/%3E%3Crect x='4' y='18' width='10' height='10' rx='3' fill='%23a78bfa'/%3E%3Crect x='18' y='18' width='10' height='10' rx='3' fill='%23e879f9'/%3E%3C/svg%3E">
+<meta property="og:title" content="ChainPulse — live crypto market intelligence">
+<meta property="og:description" content="Top coins, DeFi TVL, DEX scanner, Fear & Greed — live data for humans, REST + MCP for agents.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chainpulse.vercel.app/">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"ChainPulse","url":"https://chainpulse.vercel.app/","description":"Live crypto market intelligence for humans and AI agents: coins, DeFi TVL, DEX scanner, sentiment."}
+</script>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true"></span>ChainPulse</a>
+  <nav>
+    <a href="/coins.html">Coins</a>
+    <a href="/defi.html">DeFi</a>
+    <a href="/dex.html">DEX</a>
+    <a href="/sentiment.html">Sentiment</a>
+    <a href="/watchlist.html">Watchlist</a>
+    <a href="/agents.html">For Agents</a>
+    <a class="pill" href="/api/mcp"><span class="dot"></span>MCP live</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow">Live crypto market intelligence</p>
+    <h1>Markets, readable<br><span class="grad">for humans and agents.</span></h1>
+    <p class="lede">Top coins by market cap, DeFi protocols and chains by TVL, a live
+    DEX scanner and the Fear &amp; Greed index — one clean surface for people in the
+    browser, and the same data over REST and MCP for AI agents. Free, no keys.</p>
+    <div class="cta">
+      <a class="btn primary" href="/coins.html">Explore coins</a>
+      <a class="btn" href="/agents.html">Connect an agent</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><strong id="stat-mcap">…</strong><span id="stat-mcap-sub">total market cap</span></div>
+      <div class="stat"><strong id="stat-vol">…</strong><span>24h volume</span></div>
+      <div class="stat"><strong id="stat-dom">…</strong><span>BTC dominance</span></div>
+      <div class="stat"><strong id="stat-fg">…</strong><span>Fear &amp; Greed index</span></div>
+      <div class="stat"><strong id="stat-count">…</strong><span>cryptocurrencies tracked</span></div>
+    </div>
+    <p class="note" id="ov-note">Loading live data…</p>
+    <div class="tape" aria-hidden="true"><div class="tape-track" id="ticker-tape"></div></div>
+  </section>
+
+  <section class="section">
+    <h2>In plain words</h2>
+    <div class="grid three">
+      <article class="card"><h3>What is this?</h3><p>A live dashboard over public crypto data: prices and market caps, where DeFi money sits, what DEX traders boost, and how scared or greedy the market feels.</p></article>
+      <article class="card"><h3>Who is it for?</h3><p>Humans who watch markets — everything is readable pages and tables. Agents — the identical data over REST and MCP, callable mid-task without keys.</p></article>
+      <article class="card"><h3>Where does data come from?</h3><p>Public, free APIs: CoinPaprika (prices), DefiLlama (TVL), DexScreener (DEX pairs) and alternative.me (Fear &amp; Greed). We normalize and cache them; sources are labeled on every endpoint.</p></article>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Top coins</h2>
+    <p class="sub">By market cap, live from CoinPaprika. Click a coin for detail, 30-day history and links.</p>
+    <div class="tblwrap"><table>
+      <thead><tr><th class="num">#</th><th>Coin</th><th class="num">Price</th><th class="num">24h</th><th class="num">7d</th><th class="num">Market cap</th></tr></thead>
+      <tbody id="top-coins"><tr><td colspan="6" class="muted">Loading live prices…</td></tr></tbody>
+    </table></div>
+    <div class="cta"><a class="btn" href="/coins.html">Browse top 100 coins</a></div>
+  </section>
+
+  <section class="section">
+    <div class="grid two">
+      <div>
+        <h2>Top gainers — 24h</h2>
+        <p class="sub">Biggest risers among the top 100 by market cap.</p>
+        <div class="panel" style="margin-top:0"><div id="gainers"><p class="hint">Loading…</p></div></div>
+      </div>
+      <div>
+        <h2>Top losers — 24h</h2>
+        <p class="sub">Biggest fallers among the top 100 by market cap.</p>
+        <div class="panel" style="margin-top:0"><div id="losers"><p class="hint">Loading…</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="grid two">
+      <div>
+        <h2>Fear &amp; Greed — 14 days</h2>
+        <p class="sub">Sentiment trend from alternative.me.</p>
+        <div class="panel" style="margin-top:0"><div id="fg-history"><p class="hint">Loading…</p></div></div>
+      </div>
+      <div>
+        <h2>TVL share by chain</h2>
+        <p class="sub">Where DeFi value is concentrated right now (DefiLlama, top chains).</p>
+        <div class="panel" style="margin-top:0"><div id="chain-share"><p class="hint">Loading…</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="grid two">
+      <div>
+        <h2>Top DeFi protocols</h2>
+        <p class="sub">By TVL, live from DefiLlama.</p>
+        <div class="panel" style="margin-top:0"><div id="top-protocols"><p class="hint">Loading…</p></div></div>
+      </div>
+      <div>
+        <h2>Top chains by TVL</h2>
+        <p class="sub">Where locked value sits today.</p>
+        <div class="panel" style="margin-top:0"><div id="top-chains"><p class="hint">Loading…</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Trending on DEXes</h2>
+    <p class="sub">Latest boosted tokens from DexScreener. Open the scanner for live pairs, liquidity and volume.</p>
+    <div class="panel"><div id="trending-dex"><p class="hint">Loading…</p></div></div>
+    <div class="cta"><a class="btn" href="/dex.html">Open DEX scanner</a><a class="btn" href="/sentiment.html">Market sentiment</a></div>
+  </section>
+
+  <section class="section">
+    <h2>Explore</h2>
+    <div class="grid three">
+      <article class="card"><span class="tool-ico">C</span><h3>Coins</h3><p>Top-100 table with search, detail pages, 30-day price history and project links.</p><a class="btn small" href="/coins.html">Open</a></article>
+      <article class="card"><span class="tool-ico">D</span><h3>DeFi</h3><p>Protocol leaderboard by TVL with history charts, plus chains ranked by locked value.</p><a class="btn small" href="/defi.html">Open</a></article>
+      <article class="card"><span class="tool-ico">X</span><h3>DEX scanner</h3><p>Search any token's live pairs: price, 24h change, liquidity, volume and market cap.</p><a class="btn small" href="/dex.html">Open</a></article>
+      <article class="card"><span class="tool-ico">S</span><h3>Sentiment</h3><p>Fear &amp; Greed index with 31-day history and BTC dominance context.</p><a class="btn small" href="/sentiment.html">Open</a></article>
+      <article class="card"><span class="tool-ico">W</span><h3>Watchlist</h3><p>Your coins, live prices and 24h moves — saved in your browser.</p><a class="btn small" href="/watchlist.html">Open</a></article>
+      <article class="card"><span class="tool-ico">A</span><h3>For agents</h3><p>REST endpoints and an MCP server with six live-data tools. No keys on the free tier.</p><a class="btn small" href="/agents.html">Open</a></article>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Pricing</h2>
+    <div class="grid three">
+      <article class="card price">
+        <h3>Free</h3><div class="amount">$0</div><div class="per">forever</div>
+        <ul><li>All live sections (coins, DeFi, DEX, sentiment)</li><li>REST + MCP API access</li><li>Browser watchlist</li></ul>
+        <a class="btn" href="/coins.html">Start exploring</a>
+      </article>
+      <article class="card price featured">
+        <span class="tag">Beta waitlist</span>
+        <h3>Pro</h3><div class="amount">$9</div><div class="per">per month, planned</div>
+        <ul><li>Price/TVL alerts</li><li>API keys &amp; higher limits</li><li>Saved screens &amp; history</li><li>Webhooks for agents</li></ul>
+        <form id="waitlist-form"><div class="row"><input id="waitlist-email" type="email" placeholder="you@company.com" aria-label="Email for Pro waitlist"><button class="btn primary small" type="submit">Join waitlist</button></div></form>
+        <p class="note" id="waitlist-note">No spam. We only email when Pro beta opens.</p>
+      </article>
+      <article class="card price">
+        <span class="tag">Beta waitlist</span>
+        <h3>Team</h3><div class="amount">$29</div><div class="per">per month, planned</div>
+        <ul><li>Everything in Pro</li><li>Shared watchlists</li><li>Priority data refresh</li><li>SSO (planned)</li></ul>
+        <a class="btn" href="/agents.html">Talk to us via API</a>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div><strong>ChainPulse</strong><span>Live market data, agent-readable.</span></div>
+  <nav>
+    <a href="/coins.html">Coins</a><a href="/defi.html">DeFi</a><a href="/dex.html">DEX</a>
+    <a href="/sentiment.html">Sentiment</a><a href="/watchlist.html">Watchlist</a>
+    <a href="/llms.txt">llms.txt</a><a href="/agent.json">agent.json</a>
+    <a href="/.well-known/mcp/server-card.json">MCP server card</a>
+    <a href="/skills/chainpulse/SKILL.md">Skill</a>
+  </nav>
+</footer>
+<script src="/app.js" defer></script>
+</body>
+</html>
