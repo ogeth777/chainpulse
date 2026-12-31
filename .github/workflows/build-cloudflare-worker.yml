@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -40,3 +40,15 @@ jobs:
           path: dist/worker.js
           if-no-files-found: error
           retention-days: 7
+      - name: Publish bundle on cloudflare-build branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp dist/worker.js "$RUNNER_TEMP/chainpulse-worker.js"
+          git switch --orphan cloudflare-build
+          git rm -rf . || true
+          mkdir -p dist
+          cp "$RUNNER_TEMP/chainpulse-worker.js" dist/worker.js
+          git add dist/worker.js
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Build ChainPulse Cloudflare worker"
+          git push --force origin HEAD:cloudflare-build
