@@ -31,7 +31,7 @@ async function getGlobal() {
 }
 async function getTopTickers(limit = 10) {
   const n = Math.min(Math.max(parseInt(limit, 10) || 10, 1), 100);
-  const rows = await fetchJson('https://api.coinpaprika.com/v1/tickers?limit=' + n', 60000);
+  const rows = await fetchJson('https://api.coinpaprika.com/v1/tickers?limit=' + n, 60000);
   return (Array.isArray(rows) ? rows : []).map(mapTicker);
 }
 async function getCoinsPage(page = 1, size = 25) {
