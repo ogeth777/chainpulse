@@ -16,3 +16,7 @@ custom_domain = true
 [[routes]]
 pattern = "api.chainpulseee.lol"
 custom_domain = true
+
+[[kv_namespaces]]
+binding = "ARENA_KV"
+id = "cf51d1f9d5ae41448abc407e4d270dbc"

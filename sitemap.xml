@@ -8,4 +8,10 @@
 <url><loc>https://chainpulseee.lol/sentiment.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
 <url><loc>https://chainpulseee.lol/watchlist.html</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
 <url><loc>https://chainpulseee.lol/agents.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url>
+    <loc>https://chainpulseee.lol/arena.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>
