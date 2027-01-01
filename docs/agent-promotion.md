@@ -87,11 +87,11 @@ Cursor (`.cursor/mcp.json`):
 }
 ```
 
-VS Code (`.vscode/mcp.json`):
+VS Code (`.mcp.json` in the workspace root, or `~/.copilot/mcp-config.json`):
 
 ```json
 {
-  "servers": {
+  "mcpServers": {
     "chainpulse": {
       "type": "http",
       "url": "https://api.chainpulseee.lol/api/mcp"
@@ -99,6 +99,10 @@ VS Code (`.vscode/mcp.json`):
   }
 }
 ```
+
+Claude Desktop: `Settings → Connectors → Add custom connector`, name `chainpulse`,
+URL `https://api.chainpulseee.lol/api/mcp`, sign-in method "No sign-in"
+(or use the `mcp-remote` bridge in `claude_desktop_config.json` shown on `/agents.html`).
 
 **The six tools**
 

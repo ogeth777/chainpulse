@@ -38,12 +38,12 @@
       <div class="item"><span class="lbl">defi_leaderboard</span><span class="pts">limit?</span><span class="dtl">Top DeFi protocols by TVL plus top chains.</span></div>
       <div class="item"><span class="lbl">fear_greed</span><span class="pts">limit?</span><span class="dtl">Current Fear &amp; Greed value and history.</span></div>
       <div class="item"><span class="lbl">dex_search</span><span class="pts">query?</span><span class="dtl">Live DEX pairs for a token, or trending boosts when empty.</span></div>
-      <p class="hint" style="margin-top:16px">Client config example</p>
+      <p class="hint" style="margin-top:16px">Portable client config example (Claude Code, Cursor, VS Code)</p>
       <pre class="out"><code>{
   "mcpServers": {
     "chainpulse": {
-      "url": "https://api.chainpulseee.lol/api/mcp",
-      "transport": "http"
+      "type": "http",
+      "url": "https://api.chainpulseee.lol/api/mcp"
     }
   }
 }</code></pre>
@@ -53,7 +53,7 @@
   </section>
 
   <section class="section">
-    <h2>Ask your AI agent</h2>
+    <h2 id="ask-your-ai-agent">Ask your AI agent</h2>
     <p class="sub">One prompt is all it takes: paste it into ChatGPT, Claude, Cursor or any MCP-capable agent and it will pull today's numbers straight from ChainPulse.</p>
     <div class="panel" style="margin-top:0">
       <div class="row" style="justify-content:space-between">
@@ -69,7 +69,7 @@
       </div>
       <pre class="out" id="cfg-claude-code"><code>claude mcp add --transport http chainpulse https://api.chainpulseee.lol/api/mcp</code></pre>
       <h3 style="margin-top:22px">Claude Desktop</h3>
-      <p class="hint">Add this to <code>claude_desktop_config.json</code> (the <code>mcp-remote</code> bridge connects the desktop app to the remote server).</p>
+      <p class="hint">Official route for remote servers: <code>Settings → Connectors → Add custom connector</code>, name it <code>chainpulse</code> and paste <code>https://api.chainpulseee.lol/api/mcp</code> (no sign-in). To connect from your own machine instead, add this <code>mcp-remote</code> bridge to <code>claude_desktop_config.json</code> and fully restart the app:</p>
       <div class="row" style="justify-content:space-between">
         <span></span>
         <button class="btn small" type="button" data-copy-target="cfg-claude-desktop">Copy</button>
@@ -96,13 +96,13 @@
   }
 }</code></pre>
       <h3 style="margin-top:22px">VS Code</h3>
-      <p class="hint">Save as <code>.vscode/mcp.json</code> in your workspace root.</p>
+      <p class="hint">Save as <code>.mcp.json</code> in your workspace root (or <code>~/.copilot/mcp-config.json</code> for all workspaces). On the legacy Local harness, <code>.vscode/mcp.json</code> still accepts the same entry under a top-level <code>servers</code> key.</p>
       <div class="row" style="justify-content:space-between">
         <span></span>
         <button class="btn small" type="button" data-copy-target="cfg-vscode">Copy</button>
       </div>
       <pre class="out" id="cfg-vscode"><code>{
-  "servers": {
+  "mcpServers": {
     "chainpulse": {
       "type": "http",
       "url": "https://api.chainpulseee.lol/api/mcp"
