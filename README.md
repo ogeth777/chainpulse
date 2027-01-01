@@ -13,7 +13,6 @@ ChainPulse is a read-only crypto market intelligence dashboard for people and AI
 - MCP endpoint: https://api.chainpulseee.lol/api/mcp
 - Agent discovery: https://chainpulseee.lol/agent.json
 - LLM guide: https://chainpulseee.lol/llms.txt
-- A2A Agent Card: https://chainpulseee.lol/.well-known/agent-card.json
 - Agent instructions: https://chainpulseee.lol/AGENTS.md
 - OpenAPI: https://chainpulseee.lol/openapi.json
 - MCP server card: https://chainpulseee.lol/.well-known/mcp/server-card.json
@@ -30,12 +29,12 @@ claude mcp add --transport http chainpulse https://api.chainpulseee.lol/api/mcp
 
 Or paste this prompt into your agent:
 
-> Read https://chainpulseee.lol/llms.txt, then use the ChainPulse MCP server at https://api.chainpulseee.lol/api/mcp to tell me today's BTC and ETH prices, Fear & Greed index, and top 5 DeFi protocols by TVL.
+> Read https://chainpulseee.lol/llms.txt, then use the ChainPulse MCP server at https://api.chainpulseee.lol/api/mcp to tell me BTC and ETH prices, the Fear & Greed index, and the top 5 DeFi protocols by TVL. Cite the values and the generatedAt time.
 
 Six MCP tools: `market_overview`, `coin_search`, `coin_detail` (numeric CoinLore ids — 90 = BTC, 80 = ETH), `defi_leaderboard`, `fear_greed`, `dex_search`.
 Ready-made configs for Claude Code, Claude Desktop, Cursor and VS Code: https://chainpulseee.lol/agents.html
 
-Discovery files: [llms.txt](https://chainpulseee.lol/llms.txt) · [AGENTS.md](https://chainpulseee.lol/AGENTS.md) · [A2A Agent Card](https://chainpulseee.lol/.well-known/agent-card.json) · [agent.json](https://chainpulseee.lol/agent.json) · [MCP server card](https://chainpulseee.lol/.well-known/mcp/server-card.json)
+Discovery files: [llms.txt](https://chainpulseee.lol/llms.txt) · [AGENTS.md](https://chainpulseee.lol/AGENTS.md) · [agent.json](https://chainpulseee.lol/agent.json) · [MCP server card](https://chainpulseee.lol/.well-known/mcp/server-card.json)
 
 ## Features
 

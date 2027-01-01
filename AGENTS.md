@@ -14,7 +14,6 @@ approximate/delayed, never as executable quotes. No wallets, no signing, no trad
 - **Web:** https://chainpulseee.lol — readable pages built on the same endpoints.
 - **Site map for LLMs:** https://chainpulseee.lol/llms.txt
 - **Human/agent docs:** https://chainpulseee.lol/agents.html
-- **A2A Agent Card:** https://chainpulseee.lol/.well-known/agent-card.json
 
 ## MCP tools (6)
 

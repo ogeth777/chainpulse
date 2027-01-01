@@ -58,7 +58,7 @@ besides making the repo discoverable:
 
 - **Repo description (GitHub "About"):** Live crypto market intelligence for humans and AI agents — remote MCP server + REST API for prices, DeFi TVL, DEX pairs and Fear & Greed. Free, no API key.
 - **Topics:** `mcp`, `mcp-server`, `model-context-protocol`, `crypto`, `cryptocurrency`, `defi`, `tvl`, `dex`, `market-data`, `bitcoin`, `ethereum`, `ai-agents`, `llms`
-- **README** already contains: MCP-ready badge, live endpoint, `claude mcp add` command, tool list, llms.txt / AGENTS.md / A2A card links.
+- **README** already contains: MCP-ready badge, live endpoint, `claude mcp add` command, tool list, llms.txt / AGENTS.md links.
 - After the repo is pushed with these files, claim/verify the server page on Glama
   and add the Glama score badge snippet it generates to the README.
 
@@ -97,7 +97,7 @@ besides making the repo discoverable:
 - **Short description:** Live crypto prices, DeFi TVL, DEX pairs and Fear & Greed for AI agents via a free remote MCP server. No API key.
 - **Long description:**
 
-> ChainPulse exposes live crypto market data to AI agents over MCP (streamable HTTP, stateless JSON-RPC) and REST. Tools: market_overview for a one-call market brief; coin_search + coin_detail for any coin (numeric CoinLore ids, 90 = BTC, 80 = ETH) with price, changes, supply, ATH and 30-day history; defi_leaderboard for protocols and chains ranked by TVL; fear_greed for sentiment now and historically; dex_search for live DEX pairs or trending boosts. Responses are normalized USD JSON from CoinLore, DefiLlama, DexScreener and alternative.me, briefly cached. Read-only and informational: no wallets, no signing, no trade execution. Agent docs: https://chainpulseee.lol/agents.html · A2A card: https://chainpulseee.lol/.well-known/agent-card.json
+> ChainPulse exposes live crypto market data to AI agents over MCP (streamable HTTP, stateless JSON-RPC) and REST. Tools: market_overview for a one-call market brief; coin_search + coin_detail for any coin (numeric CoinLore ids, 90 = BTC, 80 = ETH) with price, changes, supply, ATH and 30-day history; defi_leaderboard for protocols and chains ranked by TVL; fear_greed for sentiment now and historically; dex_search for live DEX pairs or trending boosts. Responses are normalized USD JSON from CoinLore, DefiLlama, DexScreener and alternative.me, briefly cached. Read-only and informational: no wallets, no signing, no trade execution. Agent docs: https://chainpulseee.lol/agents.html
 
 ---
 

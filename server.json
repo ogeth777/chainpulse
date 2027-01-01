@@ -1,15 +1,14 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
-  "name": "lol.chainpulseee/chainpulse",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ogeth777/chainpulse",
   "title": "ChainPulse",
-  "description": "Live crypto market intelligence for AI agents: coin prices and market caps, DeFi TVL leaderboard, live DEX pairs and the Fear & Greed index. Free, no API key.",
+  "description": "Free crypto market MCP: prices, top coins, DeFi TVL, DEX scanner and Fear & Greed. No API key.",
   "version": "1.0.0",
-  "websiteUrl": "https://chainpulseee.lol",
+  "websiteUrl": "https://chainpulseee.lol/",
   "repository": {
     "url": "https://github.com/ogeth777/chainpulse",
     "source": "github"
   },
-  "packages": [],
   "remotes": [
     {
       "type": "streamable-http",

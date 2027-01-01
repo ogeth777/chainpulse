@@ -152,7 +152,7 @@
         <p class="hint" style="margin:0">Ready-to-paste prompt</p>
         <button class="btn small" type="button" data-copy-target="agent-prompt">Copy</button>
       </div>
-      <pre class="out" id="agent-prompt"><code>Read https://chainpulseee.lol/llms.txt, then use the ChainPulse MCP server at https://api.chainpulseee.lol/api/mcp to tell me today's BTC and ETH prices, Fear &amp; Greed index, and top 5 DeFi protocols by TVL.</code></pre>
+      <pre class="out" id="agent-prompt"><code>Read https://chainpulseee.lol/llms.txt, then use the ChainPulse MCP server at https://api.chainpulseee.lol/api/mcp to tell me BTC and ETH prices, the Fear &amp; Greed index, and the top 5 DeFi protocols by TVL. Cite the values and the generatedAt time.</code></pre>
       <h3 style="margin-top:22px">Claude Code</h3>
       <p class="hint">One command registers ChainPulse as a remote MCP server named <code>chainpulse</code>.</p>
       <div class="row" style="justify-content:space-between">
@@ -188,7 +188,7 @@
   }
 }</code></pre>
       <h3 style="margin-top:22px">VS Code</h3>
-      <p class="hint">Save as <code>mcp.json</code> (VS Code discovers it via <code>.vscode/mcp.json</code>).</p>
+      <p class="hint">Save as <code>.vscode/mcp.json</code> in your workspace root.</p>
       <div class="row" style="justify-content:space-between">
         <span></span>
         <button class="btn small" type="button" data-copy-target="cfg-vscode">Copy</button>
@@ -201,7 +201,7 @@
     }
   }
 }</code></pre>
-      <p class="note">Full tool list, REST endpoints and errors: <a href="/agents.html">For agents</a> · <a href="/AGENTS.md">AGENTS.md</a> · A2A card: <a href="/.well-known/agent-card.json">/.well-known/agent-card.json</a></p>
+      <p class="note">Full tool list, REST endpoints and errors: <a href="/agents.html">For agents</a> · <a href="/AGENTS.md">AGENTS.md</a></p>
     </div>
   </section>
   <section class="section">
