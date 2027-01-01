@@ -1,6 +1,6 @@
 # ChainPulse — agent promotion texts (drafts, not published)
 
-Status: **MCP Registry listing published (v1.0.0) and awesome-list PR #192 opened.**
+Status: **Official MCP Registry active (v1.0.0), Glama connector live and healthy, one-click install links and Agent Plugin 1.0.0 in place.**
 The X and dev.to drafts below are still unpublished — posting them needs the owner's X/dev.to accounts.
 
 ## 1. Universal catalog listing (copy-paste)
@@ -137,20 +137,47 @@ repository https://github.com/ogeth777/chainpulse · registry name `io.github.og
    `curl "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.ogeth777/chainpulse"`
    Note: re-publishing the same version fails — bump `version` in `server.json` (and the live
    MCP `version` response) before re-running.
-2. **Glama — `glama.json` in the repo root declares `"maintainers": ["ogeth777"]`; at last check the connector page was not ingested yet (404), so allow time for Glama sync with the registry/GitHub.**
-   Open the ChainPulse page on glama.ai, claim/verify ownership as `ogeth777` if prompted,
-   and check the listing matches section 1 above. Glama commonly ingests servers from the
-   official registry and GitHub, so step 1 usually comes first.
-3. **awesome-remote-mcp-servers PR — opened ([#192](https://github.com/NHTanvir/awesome-remote-mcp-servers/pull/192)), awaiting maintainer review.** Fork the list repo, add ChainPulse in the correct
-   alphabetical/category position following its `CONTRIBUTING` format (one entry, endpoint
-   `https://api.chainpulseee.lol/api/mcp`, transport streamable HTTP), and open one PR.
+2. **Glama connector — LIVE.** `https://glama.ai/mcp/connectors/io.github.ogeth777/chainpulse`
+   (imported from the official registry; Healthy, 100% uptime/24h, TDQS C 2.9/5.0).
+   `glama.json` declares `"maintainers": ["ogeth777"]`. To improve the score and manage health
+   checks/analytics, claim ownership on that page as `ogeth777`. `/agents.html` and README carry
+   a visible backlink to the connector (required by `punkpeye/awesome-remote-mcp-servers`).
+3. **awesome-remote-mcp-servers PR — opened ([#192](https://github.com/NHTanvir/awesome-remote-mcp-servers/pull/192) in a smaller fork; canonical PR tracked in the final report).**
+   Canonical repo `punkpeye/awesome-remote-mcp-servers` requires: star the repo first,
+   Glama connector badge, a **website** backlink to the Glama connector (here
+   `https://chainpulseee.lol/agents.html`), auth marker `🔓`, one sentence ≤120 chars,
+   alphabetical within the category, and a passing `initialize` handshake.
 4. **GitHub onboarding (already done in the repo).** Description, homepage
-   (https://chainpulseee.lol), and topics are set; `server.json` and `glama.json` sit in the
-   root; the README documents the endpoint, the `claude mcp add` command and all six tools.
-   Optional: upload a social-preview image in repo Settings → General.
+   (https://chainpulseee.lol), and topics are set; `server.json`, `glama.json`, `plugin.json`,
+   `mcp.json` and `skills/chainpulse/SKILL.md` sit in the root; README has registry/Glama badges,
+   one-click links and all six tools. GitHub's curated registry (`api.mcp.github.com`) does not
+   list ChainPulse yet — it picks entries from the official registry editorially.
 
-**Skip deliberately:** Smithery and PulseMCP have closed submissions; mcp.so is paid. No paid
-placements, no fake traffic, no automated sign-ups — only the steps above.
+## 5. Additional honest channels (free, no fake traffic)
 
-Older per-catalog field variants were drafted earlier in `docs/mcp-catalog-submissions.md`;
-this file replaces them as the single source of listing text.
+Implemented in the repo/site already:
+
+- **One-click install links** (Cursor deeplink, VS Code `vscode:mcp/install` via `vscode.dev/redirect`) on `/agents.html` and in README; Claude Code and Claude Desktop instructions alongside.
+- **Agent Plugins 1.0.0** (`plugin.json`, `mcp.json`, `skills/chainpulse/SKILL.md` with Agent Skills frontmatter) — discoverable by ChatGPT, Codex CLI, Cursor, GitHub Copilot, VS Code and Kiro.
+- **Discovery metadata** — `/llms.txt`, `/AGENTS.md`, `/server.json`, `/glama.json`, `/agent.json`, `/openapi.json`, `/.well-known/mcp/server-card.json`, `/sitemap.xml`, `robots.txt` explicit allow rules for AI crawlers; 6 MCP tools now expose titles, detailed descriptions and read-only annotations in `tools/list`, plus server `instructions` on `initialize`.
+
+Manual/free follow-ups for the owner (each needs an account or review, so no automated sign-ups):
+
+| Channel | Cost | How | Notes |
+|---|---|---|---|
+| `punkpeye/awesome-remote-mcp-servers` | Free | GitHub PR | Requirements in step 3; CI verifies handshake + badge |
+| `TensorBlock/awesome-mcp-servers` | Free | PR / "Add MCP server" issue | Provides a hosted registry API and profiles |
+| Docker MCP Catalog (`docker/mcp-registry`) | Free | PR | Remote servers accepted; Docker reviews |
+| ToolHive Catalog | Free | PR with `server.json` | Stacklok curated catalog |
+| Cline MCP Marketplace | Free | GitHub issue | Repo URL + 400×400 PNG logo + short reason |
+| `mcp.directory` | Free | Web form or auto-import | Imports from official registry; install configs per client |
+| `cursor.directory` | Free | GitHub sign-in | Community Cursor marketplace |
+| `mcpservers.org` | Free queue | Web form | ~2 weeks free; paid fast-track not needed |
+| Claude Connectors Directory | Free to submit | Developer portal (paid Claude plan) | Needs privacy policy, 512px icon, tool titles + read-only annotations (now present) |
+| Context7 | Free | Add docs | Helps coding agents fetch current setup instructions |
+
+**Skip deliberately:** Smithery and PulseMCP closed direct submissions; mcp.so is paid; no paid
+placements, no fake traffic, no automated sign-ups, no A2A card without a real A2A JSON-RPC endpoint.
+
+`docs/mcp-catalog-submissions.md` is superseded by this file — it is kept only as a short pointer
+so outdated submission fields do not circulate.

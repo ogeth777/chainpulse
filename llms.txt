@@ -37,10 +37,27 @@ Errors: JSON { error, code }. HTTP 400 code invalid_id/invalid_slug for bad para
 
 ## Machine-readable discovery
 
+- https://chainpulseee.lol/AGENTS.md — short agent instructions (MCP, REST, 6 tools, CoinLore ids).
 - https://chainpulseee.lol/agent.json — manifest (pages, REST, MCP tools).
 - https://chainpulseee.lol/openapi.json — OpenAPI 3 description of the REST API.
-- https://chainpulseee.lol/skills/chainpulse/SKILL.md — agent skill instructions.
+- https://chainpulseee.lol/server.json — official MCP Registry server manifest (v1.0.0).
+- https://chainpulseee.lol/glama.json — Glama maintainer declaration.
+- https://chainpulseee.lol/plugin.json + https://chainpulseee.lol/mcp.json — Agent Plugins 1.0.0 manifest and MCP config.
+- https://chainpulseee.lol/skills/chainpulse/SKILL.md — Agent Skill instructions.
+- https://chainpulseee.lol/.well-known/mcp/server-card.json — MCP server card.
 - https://chainpulseee.lol/sitemap.xml
+
+## Registries and one-click connect
+
+- Official MCP Registry: `io.github.ogeth777/chainpulse` (active, v1.0.0) — https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.ogeth777/chainpulse
+- Glama connector (health-checked): https://glama.ai/mcp/connectors/io.github.ogeth777/chainpulse
+- Claude Code: `claude mcp add --transport http chainpulse https://api.chainpulseee.lol/api/mcp`
+- Claude Desktop: Settings -> Connectors -> Add custom connector -> `https://api.chainpulseee.lol/api/mcp` (no sign-in)
+- Cursor / VS Code install links and copy-ready configs: https://chainpulseee.lol/agents.html#ask-your-ai-agent
+
+Ready-to-paste prompt:
+
+> Read https://chainpulseee.lol/llms.txt, then use the ChainPulse MCP server at https://api.chainpulseee.lol/api/mcp to tell me BTC and ETH prices, the Fear & Greed index, and the top 5 DeFi protocols by TVL. Cite the values and the generatedAt time.
 
 ## Data sources and honesty
 CoinLore market data is free for commercial use with visible attribution. Include a visible link to https://www.coinlore.com/ and state “Data provided by CoinLore”.

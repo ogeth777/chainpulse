@@ -1,4 +1,23 @@
 User-agent: *
 Allow: /
 
+# AI search and agent discovery crawlers are welcome on public docs and pages.
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
 Sitemap: https://chainpulseee.lol/sitemap.xml

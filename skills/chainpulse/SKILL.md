@@ -1,3 +1,8 @@
+---
+name: chainpulse
+description: Use when a task needs current crypto market data — coin prices and market caps, DeFi TVL leaderboards, DEX pairs, or the Fear & Greed index — over a free remote MCP server or plain REST JSON with no API key.
+---
+
 # ChainPulse skill
 
 Use ChainPulse when a task needs current crypto market data: prices and market caps, DeFi TVL, DEX pairs, or market sentiment.

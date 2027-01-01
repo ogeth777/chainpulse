@@ -14,4 +14,14 @@
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
+<url><loc>https://chainpulseee.lol/llms.txt</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+<url><loc>https://chainpulseee.lol/AGENTS.md</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+<url><loc>https://chainpulseee.lol/agent.json</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+<url><loc>https://chainpulseee.lol/server.json</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+<url><loc>https://chainpulseee.lol/glama.json</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
+<url><loc>https://chainpulseee.lol/plugin.json</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+<url><loc>https://chainpulseee.lol/mcp.json</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+<url><loc>https://chainpulseee.lol/openapi.json</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+<url><loc>https://chainpulseee.lol/skills/chainpulse/SKILL.md</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+<url><loc>https://chainpulseee.lol/.well-known/mcp/server-card.json</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
 </urlset>

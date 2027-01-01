@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "chainpulse",
+  "version": "1.0.0",
+  "description": "Free crypto market MCP server and Agent Skill: prices, top coins, DeFi TVL, DEX scanner and Fear & Greed. No API key.",
+  "author": {
+    "name": "ogeth777",
+    "url": "https://github.com/ogeth777"
+  },
+  "homepage": "https://chainpulseee.lol/",
+  "repository": "https://github.com/ogeth777/chainpulse",
+  "license": "MIT",
+  "keywords": ["mcp", "crypto", "market-data", "defi", "dex", "bitcoin", "ethereum", "fear-greed", "ai-agents"]
+}
