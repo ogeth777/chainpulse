@@ -205,3 +205,30 @@ document.addEventListener('pointermove', (e) => {
   }
 }, { passive: true });
 loadOverview();
+
+document.addEventListener('click', async (e) => {
+  const btn = e.target && e.target.closest ? e.target.closest('[data-copy-target]') : null;
+  if (!btn) return;
+  const el = document.getElementById(btn.getAttribute('data-copy-target'));
+  if (!el) return;
+  const text = el.textContent.trim();
+  const done = () => {
+    const old = btn.textContent;
+    btn.textContent = 'Copied';
+    btn.disabled = true;
+    setTimeout(() => { btn.textContent = old; btn.disabled = false; }, 1600);
+  };
+  try {
+    await navigator.clipboard.writeText(text);
+    done();
+  } catch (err) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch (e2) {}
+    ta.remove();
+  }
+});

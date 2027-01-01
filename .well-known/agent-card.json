@@ -1,0 +1,105 @@
+{
+  "name": "ChainPulse",
+  "description": "Live crypto market intelligence for AI agents: coin prices and market caps, DeFi protocols and chains by TVL, live DEX pairs and the Fear & Greed index. Data is normalized USD from public sources (CoinLore, DefiLlama, DexScreener, alternative.me), briefly cached, free tier needs no API key. Read-only: no wallets, no signing, no trade execution.",
+  "url": "https://api.chainpulseee.lol/api/mcp",
+  "preferredTransport": "JSONRPC",
+  "protocolVersion": "0.3.0",
+  "version": "1.0.0",
+  "provider": {
+    "organization": "ChainPulse",
+    "url": "https://chainpulseee.lol"
+  },
+  "documentationUrl": "https://chainpulseee.lol/agents.html",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text",
+    "application/json"
+  ],
+  "supportedInterfaces": [
+    {
+      "transport": "MCP",
+      "url": "https://api.chainpulseee.lol/api/mcp"
+    }
+  ],
+  "skills": [
+    {
+      "id": "market_overview",
+      "name": "market_overview",
+      "description": "One-call market brief: global stats (total market cap, 24h volume, BTC dominance, coin count), top coins, 24h gainers/losers, current Fear & Greed with 14-day history, top DeFi protocols and chains by TVL, trending DEX boosts.",
+      "tags": ["market-overview", "crypto", "prices", "sentiment"],
+      "examples": [
+        "Give me today's crypto market overview",
+        "What is the total crypto market cap and BTC dominance right now?"
+      ],
+      "inputModes": ["text"],
+      "outputModes": ["application/json"]
+    },
+    {
+      "id": "coin_search",
+      "name": "coin_search",
+      "description": "Search cryptocurrencies by name or symbol. Returns numeric CoinLore coin IDs (for example 90 for BTC, 80 for ETH) to use with coin_detail.",
+      "tags": ["coins", "search", "symbols"],
+      "examples": [
+        "Find the CoinLore id for Solana",
+        "Search coins matching 'ETH'"
+      ],
+      "inputModes": ["text"],
+      "outputModes": ["application/json"]
+    },
+    {
+      "id": "coin_detail",
+      "name": "coin_detail",
+      "description": "Detail for one coin by numeric CoinLore id: current price, 1h/24h/7d/30d changes, market cap, volume, circulating/total/max supply, ATH and distance from ATH, tags, project links and 30-day daily close history.",
+      "tags": ["coins", "price", "history", "market-cap"],
+      "examples": [
+        "Show price, supply and 30-day history for coin id 90",
+        "How far is Ethereum (80) from its all-time high?"
+      ],
+      "inputModes": ["text"],
+      "outputModes": ["application/json"]
+    },
+    {
+      "id": "defi_leaderboard",
+      "name": "defi_leaderboard",
+      "description": "Top DeFi protocols ranked by TVL (DefiLlama) plus top chains by TVL.",
+      "tags": ["defi", "tvl", "protocols", "chains"],
+      "examples": [
+        "List the top 5 DeFi protocols by TVL",
+        "Which chains hold the most TVL?"
+      ],
+      "inputModes": ["text"],
+      "outputModes": ["application/json"]
+    },
+    {
+      "id": "fear_greed",
+      "name": "fear_greed",
+      "description": "Crypto Fear & Greed index: current value and label plus history (default 14 days, max 365) from alternative.me.",
+      "tags": ["sentiment", "fear-and-greed", "market-mood"],
+      "examples": [
+        "What is the Fear & Greed index today?",
+        "Show 30 days of Fear & Greed history"
+      ],
+      "inputModes": ["text"],
+      "outputModes": ["application/json"]
+    },
+    {
+      "id": "dex_search",
+      "name": "dex_search",
+      "description": "Live DEX pairs for a token (price, 24h change, volume, liquidity, market cap) from DexScreener; empty query returns trending boosted tokens. Verify contract addresses before any trading action.",
+      "tags": ["dex", "pairs", "liquidity", "on-chain"],
+      "examples": [
+        "Find live DEX pairs for PEPE",
+        "What tokens are trending on DEXes right now?"
+      ],
+      "inputModes": ["text"],
+      "outputModes": ["application/json"]
+    }
+  ]
+}

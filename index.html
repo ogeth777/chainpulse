@@ -142,6 +142,67 @@
     </div>
   </section>
 
+
+  <section class="section">
+    <h2>Ask your AI agent</h2>
+    <p class="sub">One prompt is all it takes: paste it into ChatGPT, Claude, Cursor or any MCP-capable agent and it will pull today's numbers straight from ChainPulse.</p>
+    <div class="panel" style="margin-top:0">
+      <div class="row" style="justify-content:space-between">
+        <p class="hint" style="margin:0">Ready-to-paste prompt</p>
+        <button class="btn small" type="button" data-copy-target="agent-prompt">Copy</button>
+      </div>
+      <pre class="out" id="agent-prompt"><code>Read https://chainpulseee.lol/llms.txt, then use the ChainPulse MCP server at https://api.chainpulseee.lol/api/mcp to tell me today's BTC and ETH prices, Fear &amp; Greed index, and top 5 DeFi protocols by TVL.</code></pre>
+      <h3 style="margin-top:22px">Claude Code</h3>
+      <p class="hint">One command registers ChainPulse as a remote MCP server named <code>chainpulse</code>.</p>
+      <div class="row" style="justify-content:space-between">
+        <span></span>
+        <button class="btn small" type="button" data-copy-target="cfg-claude-code">Copy</button>
+      </div>
+      <pre class="out" id="cfg-claude-code"><code>claude mcp add --transport http chainpulse https://api.chainpulseee.lol/api/mcp</code></pre>
+      <h3 style="margin-top:22px">Claude Desktop</h3>
+      <p class="hint">Add this to <code>claude_desktop_config.json</code> (the <code>mcp-remote</code> bridge connects the desktop app to the remote server).</p>
+      <div class="row" style="justify-content:space-between">
+        <span></span>
+        <button class="btn small" type="button" data-copy-target="cfg-claude-desktop">Copy</button>
+      </div>
+      <pre class="out" id="cfg-claude-desktop"><code>{
+  "mcpServers": {
+    "chainpulse": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://api.chainpulseee.lol/api/mcp"]
+    }
+  }
+}</code></pre>
+      <h3 style="margin-top:22px">Cursor</h3>
+      <p class="hint">Save as <code>.cursor/mcp.json</code> in your project root.</p>
+      <div class="row" style="justify-content:space-between">
+        <span></span>
+        <button class="btn small" type="button" data-copy-target="cfg-cursor">Copy</button>
+      </div>
+      <pre class="out" id="cfg-cursor"><code>{
+  "mcpServers": {
+    "chainpulse": {
+      "url": "https://api.chainpulseee.lol/api/mcp"
+    }
+  }
+}</code></pre>
+      <h3 style="margin-top:22px">VS Code</h3>
+      <p class="hint">Save as <code>mcp.json</code> (VS Code discovers it via <code>.vscode/mcp.json</code>).</p>
+      <div class="row" style="justify-content:space-between">
+        <span></span>
+        <button class="btn small" type="button" data-copy-target="cfg-vscode">Copy</button>
+      </div>
+      <pre class="out" id="cfg-vscode"><code>{
+  "servers": {
+    "chainpulse": {
+      "type": "http",
+      "url": "https://api.chainpulseee.lol/api/mcp"
+    }
+  }
+}</code></pre>
+      <p class="note">Full tool list, REST endpoints and errors: <a href="/agents.html">For agents</a> · <a href="/AGENTS.md">AGENTS.md</a> · A2A card: <a href="/.well-known/agent-card.json">/.well-known/agent-card.json</a></p>
+    </div>
+  </section>
   <section class="section">
     <h2>Pricing</h2>
     <div class="grid three">

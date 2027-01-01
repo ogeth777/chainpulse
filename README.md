@@ -1,5 +1,9 @@
 # ChainPulse
 
+![MCP-ready](https://img.shields.io/badge/MCP-ready-34d399?style=flat-square)
+![Live data](https://img.shields.io/badge/live%20data-22d3ee?style=flat-square)
+![No API key](https://img.shields.io/badge/no%20API%20key-a78bfa?style=flat-square)
+
 ChainPulse is a read-only crypto market intelligence dashboard for people and AI agents.
 
 ## Production
@@ -9,10 +13,29 @@ ChainPulse is a read-only crypto market intelligence dashboard for people and AI
 - MCP endpoint: https://api.chainpulseee.lol/api/mcp
 - Agent discovery: https://chainpulseee.lol/agent.json
 - LLM guide: https://chainpulseee.lol/llms.txt
+- A2A Agent Card: https://chainpulseee.lol/.well-known/agent-card.json
+- Agent instructions: https://chainpulseee.lol/AGENTS.md
 - OpenAPI: https://chainpulseee.lol/openapi.json
 - MCP server card: https://chainpulseee.lol/.well-known/mcp/server-card.json
 
 The production runtime is the Cloudflare Worker `chainpulse`. This repository is no longer deployed through Vercel.
+
+## For AI agents
+
+Connect any MCP-capable agent to ChainPulse in one step — free, no API key:
+
+```bash
+claude mcp add --transport http chainpulse https://api.chainpulseee.lol/api/mcp
+```
+
+Or paste this prompt into your agent:
+
+> Read https://chainpulseee.lol/llms.txt, then use the ChainPulse MCP server at https://api.chainpulseee.lol/api/mcp to tell me today's BTC and ETH prices, Fear & Greed index, and top 5 DeFi protocols by TVL.
+
+Six MCP tools: `market_overview`, `coin_search`, `coin_detail` (numeric CoinLore ids — 90 = BTC, 80 = ETH), `defi_leaderboard`, `fear_greed`, `dex_search`.
+Ready-made configs for Claude Code, Claude Desktop, Cursor and VS Code: https://chainpulseee.lol/agents.html
+
+Discovery files: [llms.txt](https://chainpulseee.lol/llms.txt) · [AGENTS.md](https://chainpulseee.lol/AGENTS.md) · [A2A Agent Card](https://chainpulseee.lol/.well-known/agent-card.json) · [agent.json](https://chainpulseee.lol/agent.json) · [MCP server card](https://chainpulseee.lol/.well-known/mcp/server-card.json)
 
 ## Features
 
