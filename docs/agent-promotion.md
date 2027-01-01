@@ -1,7 +1,7 @@
 # ChainPulse — agent promotion texts (drafts, not published)
 
-Status: **drafts only**. Nothing below has been posted anywhere by the agent.
-Publish manually, in the order given in the submission plan at the end.
+Status: **MCP Registry listing published (v1.0.0) and awesome-list PR #192 opened.**
+The X and dev.to drafts below are still unpublished — posting them needs the owner's X/dev.to accounts.
 
 ## 1. Universal catalog listing (copy-paste)
 
@@ -126,18 +126,18 @@ repository https://github.com/ogeth777/chainpulse · registry name `io.github.og
 
 ## 4. Submission plan (manual steps for the owner)
 
-1. **Official MCP Registry (do first — catalogs pull from here).**
+1. **Official MCP Registry — DONE.** Published v1.0.0 via GitHub Actions run 53154549095; verified at `io.github.ogeth777/chainpulse` (status active, latest).
    GitHub → `ogeth777/chainpulse` → Actions → “Publish to MCP Registry” → **Run workflow**
    (manual `workflow_dispatch`, OIDC login, no secrets in the repo).
    Verify afterwards:
    `curl "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.ogeth777/chainpulse"`
    Note: re-publishing the same version fails — bump `version` in `server.json` (and the live
    MCP `version` response) before re-running.
-2. **Glama.** `glama.json` in the repo root declares `"maintainers": ["ogeth777"]`.
+2. **Glama — `glama.json` in the repo root declares `"maintainers": ["ogeth777"]`; at last check the connector page was not ingested yet (404), so allow time for Glama sync with the registry/GitHub.**
    Open the ChainPulse page on glama.ai, claim/verify ownership as `ogeth777` if prompted,
    and check the listing matches section 1 above. Glama commonly ingests servers from the
    official registry and GitHub, so step 1 usually comes first.
-3. **awesome-remote-mcp-servers PR.** Fork the list repo, add ChainPulse in the correct
+3. **awesome-remote-mcp-servers PR — opened ([#192](https://github.com/NHTanvir/awesome-remote-mcp-servers/pull/192)), awaiting maintainer review.** Fork the list repo, add ChainPulse in the correct
    alphabetical/category position following its `CONTRIBUTING` format (one entry, endpoint
    `https://api.chainpulseee.lol/api/mcp`, transport streamable HTTP), and open one PR.
 4. **GitHub onboarding (already done in the repo).** Description, homepage
