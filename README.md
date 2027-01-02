@@ -63,9 +63,9 @@ CoinLore public API commercial use requires visible attribution. Keep the visibl
 - Root HTML, CSS and JavaScript files — readable copies of pages embedded in `worker.js`.
 - `agent.json`, `openapi.json`, `llms.txt`, `robots.txt`, `sitemap.xml` — discovery and search metadata.
 - `skills/chainpulse/SKILL.md` — AI-agent integration instructions.
-- `api/` — legacy Vercel route adapters retained for reference; they are not used by the Cloudflare production Worker.
+- `scripts/build-worker.mjs` — regenerates the embedded asset map `const A` in `worker.js` from the files above; `npm run check:worker` fails CI on drift.
 
-When changing a page or public discovery file, update both its root file and the matching entry in `const A` inside `worker.js`. The Worker serves the embedded copy. The D3 wrapper is kept separately in `src/index.js`.
+When changing a page or public discovery file, edit the root file and run `npm run build:worker` (never edit `const A` by hand). The Worker serves the embedded copy. `scripts/generate_programmatic_pages.py` also rebuilds `worker.js` in the same run. The D3 wrapper is kept separately in `src/index.js`.
 
 ## D3 DNA setup
 

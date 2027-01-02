@@ -14,7 +14,6 @@
  *     package-lock.json or ad-hoc notes via the static file handler)
  *   - coin/*.html, defi/*.html
  *   - .well-known/mcp/server-card.json, skills/chainpulse/SKILL.md
- *   - api/_upstreams.js while legacy api/ exists
  */
 import { readdirSync, readFileSync, writeFileSync, lstatSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -30,7 +29,6 @@ const ROOT_MD_ALLOW = new Set(["AGENTS.md"]);
 const EXTRA_ASSETS = [
   ".well-known/mcp/server-card.json",
   "skills/chainpulse/SKILL.md",
-  "api/_upstreams.js", // removed automatically with legacy api/
 ];
 
 function collectAssets() {

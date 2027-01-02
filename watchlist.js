@@ -31,7 +31,7 @@ $('#wl-form').addEventListener('submit', (ev) => {
   const input = $('#wl-add');
   const note = $('#wl-note');
   const v = input.value.trim().toLowerCase();
-  if (!/^[a-z0-9][a-z0-9-]*$/.test(v)) { if (note) note.textContent = 'Enter a numeric CoinLore coin ID (see the URL on a coin page).'; return; }
+  if (!/^\d+$/.test(v)) { if (note) note.textContent = 'Enter a numeric CoinLore coin ID (see the URL on a coin page).'; return; }
   const ids = getIds();
   if (!ids.includes(v)) ids.push(v);
   setIds(ids); input.value = '';

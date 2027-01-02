@@ -1,5 +1,6 @@
 const $ = (s, el) => (el || document).querySelector(s);
 const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const safeUrl = (v) => { try { const u = new URL(String(v)); return u.protocol === 'https:' ? esc(u.href) : null; } catch (e) { return null; } };
 function fmtUsd(v) {
   if (v == null || !Number.isFinite(v)) return '—';
   const a = Math.abs(v);
@@ -35,17 +36,17 @@ const SAMPLE_OVERVIEW = {
     { id: '90', name: 'Bitcoin', symbol: 'BTC', rank: 1, price: 97400, change24h: 1.24, change7d: 4.1, marketCap: 1920000000000 },
     { id: '80', name: 'Ethereum', symbol: 'ETH', rank: 2, price: 3410, change24h: 2.08, change7d: 6.3, marketCap: 410000000000 },
     { id: '58', name: 'XRP', symbol: 'XRP', rank: 3, price: 2.31, change24h: -0.84, change7d: 9.2, marketCap: 133000000000 },
-    { id: 'sol-solana', name: 'Solana', symbol: 'SOL', rank: 4, price: 214, change24h: 3.41, change7d: -2.2, marketCap: 104000000000 },
-    { id: 'bnb-bnb', name: 'BNB', symbol: 'BNB', rank: 5, price: 695, change24h: 0.62, change7d: 1.8, marketCap: 100000000000 }
+    { id: '48543', name: 'Solana', symbol: 'SOL', rank: 4, price: 214, change24h: 3.41, change7d: -2.2, marketCap: 104000000000 },
+    { id: '2710', name: 'BNB', symbol: 'BNB', rank: 5, price: 695, change24h: 0.62, change7d: 1.8, marketCap: 100000000000 }
   ],
   gainers: [
-    { id: 'sol-solana', name: 'Solana', symbol: 'SOL', price: 214, change24h: 3.41, marketCap: 104000000000 },
+    { id: '48543', name: 'Solana', symbol: 'SOL', price: 214, change24h: 3.41, marketCap: 104000000000 },
     { id: '80', name: 'Ethereum', symbol: 'ETH', price: 3410, change24h: 2.08, marketCap: 410000000000 },
     { id: '90', name: 'Bitcoin', symbol: 'BTC', price: 97400, change24h: 1.24, marketCap: 1920000000000 }
   ],
   losers: [
     { id: '58', name: 'XRP', symbol: 'XRP', price: 2.31, change24h: -0.84, marketCap: 133000000000 },
-    { id: 'ada-cardano', name: 'Cardano', symbol: 'ADA', price: 0.98, change24h: -1.92, marketCap: 34000000000 }
+    { id: '257', name: 'Cardano', symbol: 'ADA', price: 0.98, change24h: -1.92, marketCap: 34000000000 }
   ],
   topProtocols: [
     { name: 'Lido', slug: 'lido', category: 'Liquid Staking', tvl: 38000000000, change1d: 0.8 },
@@ -134,7 +135,7 @@ function renderOverview(d, isSample) {
   const chains = document.getElementById('top-chains');
   if (chains) chains.innerHTML = (d.topChains || []).length ? d.topChains.map((c) => '<div class="item"><span class="lbl">' + esc(c.name) + '</span><span class="pts">' + fmtUsd(c.tvl) + '</span><span class="dtl">Native token: ' + esc(c.tokenSymbol || '—') + '</span></div>').join('') : '<p class="hint">No data right now.</p>';
   const boosts = document.getElementById('trending-dex');
-  if (boosts) boosts.innerHTML = (d.trendingDex || []).length ? d.trendingDex.map((b) => '<div class="item"><span class="lbl">Boosted token · ' + esc(b.chainId || 'DEX') + '</span><span class="pts">' + (b.amount != null ? b.amount + ' boosts' : '') + '</span><span class="dtl">' + esc(b.description || '') + (b.url ? ' <a href="' + esc(b.url) + '" target="_blank" rel="noopener">DexScreener ↗</a>' : '') + '</span></div>').join('') : '<p class="hint">No boosts right now.</p>';
+  if (boosts) boosts.innerHTML = (d.trendingDex || []).length ? d.trendingDex.map((b) => '<div class="item"><span class="lbl">Boosted token · ' + esc(b.chainId || 'DEX') + '</span><span class="pts">' + (b.amount != null ? b.amount + ' boosts' : '') + '</span><span class="dtl">' + esc(b.description || '') + (safeUrl(b.url) ? ' <a href="' + safeUrl(b.url) + '" target="_blank" rel="noopener">DexScreener ↗</a>' : '') + '</span></div>').join('') : '<p class="hint">No boosts right now.</p>';
 }
 async function loadOverview() {
   try {
@@ -148,20 +149,26 @@ async function loadOverview() {
 }
 const waitlistForm = document.getElementById('waitlist-form');
 if (waitlistForm) {
-  waitlistForm.addEventListener('submit', (ev) => {
+  waitlistForm.addEventListener('submit', async (ev) => {
     ev.preventDefault();
     const input = document.getElementById('waitlist-email');
     const note = document.getElementById('waitlist-note');
     const email = (input && input.value || '').trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { if (note) note.textContent = 'Please enter a valid email address.'; return; }
+    if (note) note.textContent = 'Saving…';
     try {
-      const key = 'chainpulse.waitlist.v1';
-      const list = JSON.parse(localStorage.getItem(key) || '[]');
-      if (!list.includes(email)) list.push(email);
-      localStorage.setItem(key, JSON.stringify(list));
-    } catch (e) {}
-    if (input) input.value = '';
-    if (note) note.textContent = 'You are on the list. We only email when the Pro beta opens.';
+      const res = await fetch('/api/waitlist', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', accept: 'application/json' },
+        body: JSON.stringify({ email })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'HTTP ' + res.status);
+      if (input) input.value = '';
+      if (note) note.textContent = 'You are on the list. We only email when the Pro beta opens.';
+    } catch (e) {
+      if (note) note.textContent = 'Could not save your email right now. Please try again shortly.';
+    }
   });
 }
 if ('IntersectionObserver' in window) {
