@@ -6,6 +6,7 @@
     "build:worker": "node scripts/build-worker.mjs",
     "check:worker": "node scripts/build-worker.mjs --check",
     "build": "npm run check:worker && esbuild src/index.js --bundle --platform=browser --format=esm --target=es2022 --outfile=dist/worker.js",
+    "test": "node --test test/*.test.mjs",
     "deploy": "wrangler deploy"
   },
   "dependencies": {

@@ -20,3 +20,11 @@ custom_domain = true
 [[kv_namespaces]]
 binding = "ARENA_KV"
 id = "cf51d1f9d5ae41448abc407e4d270dbc"
+
+[[durable_objects.bindings]]
+name = "ARENA_DO"
+class_name = "ArenaAgent"
+
+[[migrations]]
+tag = "v1"
+new_classes = ["ArenaAgent"]

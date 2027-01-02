@@ -44,6 +44,8 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Verify embedded assets are in sync
         run: npm run check:worker
+      - name: Run tests
+        run: npm test
       - name: Bundle Cloudflare Worker
         run: npm run build
       - name: Verify DNA adapter is bundled
