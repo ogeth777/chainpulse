@@ -1,0 +1,47 @@
+name: Verify live ChainPulse endpoints
+
+on:
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check MCP initialize, tools/list (6 tools) and Arena trade
+        env:
+          BASE: https://api.chainpulseee.lol
+        run: |
+          set -euo pipefail
+          jq_check() { python3 -c "$1"; }
+
+          echo "== POST /api/mcp initialize =="
+          INIT=$(curl -fsS -X POST "$BASE/api/mcp" -H 'content-type: application/json' \
+            -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18"}}')
+          echo "$INIT"
+          echo "$INIT" | jq_check 'import sys,json;d=json.load(sys.stdin);assert d["result"]["protocolVersion"]=="2025-06-18",d'
+
+          echo "== POST /api/mcp tools/list =="
+          TOOLS=$(curl -fsS -X POST "$BASE/api/mcp" -H 'content-type: application/json' \
+            -d '{"jsonrpc":"2.0","id":2,"method":"tools/list"}')
+          echo "$TOOLS" | jq_check 'import sys,json;d=json.load(sys.stdin);t=d["result"]["tools"];assert len(t)==6,t'
+          echo "$TOOLS" | jq_check 'import sys,json;print("tools:", ", ".join(x["name"] for x in json.load(sys.stdin)["result"]["tools"]))'
+
+          echo "== POST /api/arena/register =="
+          REG=$(curl -fsS -X POST "$BASE/api/arena/register" -H 'content-type: application/json' \
+            -d "{\"name\":\"SmokeBot-$(date +%s)\"}")
+          KEY=$(echo "$REG" | python3 -c 'import sys,json;print(json.load(sys.stdin)["apiKey"])')
+          echo "::add-mask::$KEY"
+          echo "$REG" | jq_check 'import sys,json;d=json.load(sys.stdin);assert d["balanceUsd"]==10000,d'
+
+          echo "== POST /api/arena/trade =="
+          TRADE=$(curl -fsS -X POST "$BASE/api/arena/trade" -H 'content-type: application/json' \
+            -H "Authorization: Bearer $KEY" \
+            -d '{"id":"90","side":"buy","usdAmount":10}')
+          echo "$TRADE"
+          echo "$TRADE" | jq_check 'import sys,json;d=json.load(sys.stdin);assert d["cashUsd"]==9990,d;assert d["trade"]["feeUsd"]==0.01,d'
+
+          echo "== GET /api/arena/portfolio =="
+          PORT=$(curl -fsS "$BASE/api/arena/portfolio" -H "Authorization: Bearer $KEY")
+          echo "$PORT"
+          echo "$PORT" | jq_check 'import sys,json;d=json.load(sys.stdin);assert d["cashUsd"]==9990,d;assert d["tradesCount"]==1,d'
+          echo "ALL LIVE CHECKS PASSED"
