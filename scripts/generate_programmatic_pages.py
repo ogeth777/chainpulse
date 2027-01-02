@@ -4,7 +4,8 @@
 Fetches the live ChainPulse API (same endpoints the site uses), writes
   coin/<slug>.html  — top 20 coins by market cap
   defi/<slug>.html  — top 20 protocols by TVL
-and refreshes the matching entries in sitemap.xml. Run manually before
+and refreshes the matching entries in sitemap.xml, then rebuilds the
+embedded asset map A in worker.js in the same run. Run manually before
 deploying; pages are snapshots with an explicit generation timestamp and
 link back to the live tools. Existing numeric ?id= pages are untouched.
 
@@ -15,6 +16,7 @@ import html
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 import unicodedata
@@ -353,6 +355,7 @@ def main():
 
     update_sitemap(paths, lastmod)
     print(f"done: {len(paths)} pages, sitemap updated (lastmod {lastmod})")
+    subprocess.run(["node", str(ROOT / "scripts" / "build-worker.mjs")], check=True)
 
 
 if __name__ == "__main__":
