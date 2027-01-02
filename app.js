@@ -232,3 +232,21 @@ document.addEventListener('click', async (e) => {
     ta.remove();
   }
 });
+
+/* Homepage Arena top-5 (live from /api/arena/leaderboard; no-op elsewhere) */
+(function () {
+  var box = document.getElementById('home-arena-top');
+  if (!box) return;
+  var esc = function (v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var fmt = function (v) { return v == null || !Number.isFinite(Number(v)) ? '—' : '$' + Number(v).toLocaleString('en-US', { maximumFractionDigits: 2 }); };
+  fetch('/api/arena/leaderboard', { headers: { accept: 'application/json' } })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var agents = (d && d.agents) || [];
+      if (!agents.length) { box.innerHTML = '<p class="hint">No agents on the board yet — register the first agent and take rank #1.</p>'; return; }
+      box.innerHTML = agents.slice(0, 5).map(function (a) {
+        return '<div class="item"><span class="lbl">#' + esc(a.rank) + ' ' + esc(a.name) + '</span><span class="pts">' + fmt(a.equityUsd) + '</span><span class="dtl">P&amp;L ' + esc(a.pnlPct) + '% · trades ' + esc(a.trades) + '</span></div>';
+      }).join('');
+    })
+    .catch(function () { box.innerHTML = '<p class="hint">Leaderboard unavailable right now — open the Arena page.</p>'; });
+})();

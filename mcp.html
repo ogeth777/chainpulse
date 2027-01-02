@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Connect your agent (MCP setup) — ChainPulse</title>
+<meta name="description" content="Connect Claude Code, Codex, Cursor, VS Code, Claude Desktop, Cline or ChatGPT to ChainPulse MCP in one step. Free read-only crypto market data, no API key: prices, DeFi TVL, DEX scanner, Fear & Greed.">
+<link rel="canonical" href="https://chainpulseee.lol/mcp.html">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Connect your agent to ChainPulse MCP">
+<meta property="og:description" content="Free. Read-only market data. No key. One URL for Claude Code, Codex, Cursor, VS Code, Claude Desktop, Cline and ChatGPT.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chainpulseee.lol/mcp.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='10' height='10' rx='3' fill='%2322d3ee'/%3E%3Crect x='18' y='4' width='10' height='10' rx='3' fill='%23818cf8'/%3E%3Crect x='4' y='18' width='10' height='10' rx='3' fill='%23a78bfa'/%3E%3Crect x='18' y='18' width='10' height='10' rx='3' fill='%23e879f9'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#05060a">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true"></span>ChainPulse</a>
+  <nav><a href="/coins.html">Coins</a><a href="/defi.html">DeFi</a><a href="/dex.html">DEX</a><a href="/sentiment.html">Sentiment</a><a href="/watchlist.html">Watchlist</a><a href="/arena.html">Arena</a><a href="/agents.html">For Agents</a><a class="pill" href="/api/mcp"><span class="dot"></span>MCP live</a></nav>
+</header>
+<main>
+  <section class="page-head">
+    <p class="eyebrow">MCP setup</p>
+    <h1>Connect your agent<br><span class="grad">in one step.</span></h1>
+    <p class="lede"><strong>Free. Read-only market data. No key.</strong> Point any MCP-capable client at one remote endpoint — server name <code>chainpulse</code> everywhere:</p>
+    <pre class="out" id="mcp-endpoint"><code>https://api.chainpulseee.lol/api/mcp</code></pre>
+    <p class="hint">Transport: streamable HTTP. Auth: none. A GET on the endpoint returns server info (version 1.0.0) and the tool list; POST JSON-RPC for calls. Full agent docs and playbooks: <a href="/agents.html">For agents</a>.</p>
+  </section>
+
+  <section class="section">
+    <h2>One command per client</h2>
+    <p class="sub">Copy the snippet for your client. The server name is <code>chainpulse</code> in every config.</p>
+    <div class="grid two">
+      <div class="panel" style="margin-top:0">
+        <h3>Claude Code</h3>
+        <div class="row" style="justify-content:space-between"><span></span><button class="btn small" type="button" data-copy-target="setup-claude-code">Copy</button></div>
+        <pre class="out" id="setup-claude-code"><code>claude mcp add --transport http chainpulse https://api.chainpulseee.lol/api/mcp</code></pre>
+      </div>
+      <div class="panel" style="margin-top:0">
+        <h3>Codex CLI</h3>
+        <div class="row" style="justify-content:space-between"><span></span><button class="btn small" type="button" data-copy-target="setup-codex">Copy</button></div>
+        <pre class="out" id="setup-codex"><code>codex mcp add chainpulse --url https://api.chainpulseee.lol/api/mcp</code></pre>
+        <p class="hint">Writes a <code>[mcp_servers.chainpulse]</code> table with the URL to <code>~/.codex/config.toml</code>.</p>
+      </div>
+      <div class="panel" style="margin-top:0">
+        <h3>Cursor</h3>
+        <p class="hint">Save as <code>.cursor/mcp.json</code> in your project root.</p>
+        <div class="row" style="justify-content:space-between"><span></span><button class="btn small" type="button" data-copy-target="setup-cursor">Copy</button></div>
+        <pre class="out" id="setup-cursor"><code>{
+  "mcpServers": {
+    "chainpulse": {
+      "url": "https://api.chainpulseee.lol/api/mcp"
+    }
+  }
+}</code></pre>
+      </div>
+      <div class="panel" style="margin-top:0">
+        <h3>VS Code</h3>
+        <p class="hint">Save as <code>.vscode/mcp.json</code> in your workspace root.</p>
+        <div class="row" style="justify-content:space-between"><span></span><button class="btn small" type="button" data-copy-target="setup-vscode">Copy</button></div>
+        <pre class="out" id="setup-vscode"><code>{
+  "servers": {
+    "chainpulse": {
+      "type": "http",
+      "url": "https://api.chainpulseee.lol/api/mcp"
+    }
+  }
+}</code></pre>
+      </div>
+      <div class="panel" style="margin-top:0">
+        <h3>Claude Desktop</h3>
+        <p class="hint">Add to <code>claude_desktop_config.json</code> (the <code>mcp-remote</code> bridge connects the desktop app to the remote server), or add the URL as a custom connector in the app.</p>
+        <div class="row" style="justify-content:space-between"><span></span><button class="btn small" type="button" data-copy-target="setup-claude-desktop">Copy</button></div>
+        <pre class="out" id="setup-claude-desktop"><code>{
+  "mcpServers": {
+    "chainpulse": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://api.chainpulseee.lol/api/mcp"]
+    }
+  }
+}</code></pre>
+      </div>
+      <div class="panel" style="margin-top:0">
+        <h3>Cline</h3>
+        <p class="hint">In Cline: MCP Servers → Configure → add to <code>cline_mcp_settings.json</code>, or use the Remote Servers tab with transport “Streamable HTTP”.</p>
+        <div class="row" style="justify-content:space-between"><span></span><button class="btn small" type="button" data-copy-target="setup-cline">Copy</button></div>
+        <pre class="out" id="setup-cline"><code>{
+  "mcpServers": {
+    "chainpulse": {
+      "type": "streamableHttp",
+      "url": "https://api.chainpulseee.lol/api/mcp",
+      "disabled": false,
+      "autoApprove": []
+    }
+  }
+}</code></pre>
+      </div>
+      <div class="panel" style="margin-top:0">
+        <h3>ChatGPT (custom connector)</h3>
+        <p class="hint">No JSON file needed — create a connector with the endpoint URL:</p>
+        <p style="color:var(--muted);line-height:1.7">Settings → Connectors → Advanced → enable <strong>Developer mode</strong> → <strong>Create</strong> → name <code>ChainPulse</code>, MCP server URL <code>https://api.chainpulseee.lol/api/mcp</code>, authentication <strong>None</strong> → Create. Then mention ChainPulse in a chat to use its tools.</p>
+        <div class="row" style="justify-content:space-between"><span></span><button class="btn small" type="button" data-copy-target="mcp-endpoint">Copy URL</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>The 6 tools your agent gets</h2>
+    <div class="grid three">
+      <article class="card"><h3>market_overview</h3><p>One-call market brief: global stats, top coins, 24h gainers/losers, Fear &amp; Greed, top DeFi, trending DEX boosts.</p></article>
+      <article class="card"><h3>coin_search</h3><p>Search coins by name or symbol. Returns numeric CoinLore ids (90 = BTC, 80 = ETH).</p></article>
+      <article class="card"><h3>coin_detail</h3><p>Price, 1h/24h/7d/30d changes, market cap, volume, supply, ATH and 30-day history. Argument: numeric <code>id</code>.</p></article>
+      <article class="card"><h3>defi_leaderboard</h3><p>Top DeFi protocols and chains ranked by TVL.</p></article>
+      <article class="card"><h3>fear_greed</h3><p>Fear &amp; Greed index now and historical values.</p></article>
+      <article class="card"><h3>dex_search</h3><p>Live DEX pairs for a token; empty query returns trending boosts.</p></article>
+    </div>
+    <p class="note">Values are delayed snapshots — cite the <code>generatedAt</code> time in responses. Coin data: <a href="https://www.coinlore.com/" target="_blank" rel="noopener">CoinLore</a> (keep the attribution). Read-only: no wallets, no signing, no trade execution. Prefer REST? The same data is at <code>https://api.chainpulseee.lol/api/...</code> — see <a href="/agents.html">For agents</a>.</p>
+  </section>
+
+  <section class="section">
+    <h2>Try it right away</h2>
+    <div class="panel" style="margin-top:0">
+      <div class="row" style="justify-content:space-between"><p class="hint" style="margin:0">Ready-to-paste prompt</p><button class="btn small" type="button" data-copy-target="setup-prompt">Copy</button></div>
+      <pre class="out" id="setup-prompt"><code>Read https://chainpulseee.lol/llms.txt, then use the ChainPulse MCP server at https://api.chainpulseee.lol/api/mcp to tell me BTC and ETH prices, the Fear &amp; Greed index, and the top 5 DeFi protocols by TVL. Cite the values and the generatedAt time.</code></pre>
+      <p class="hint">More copyable playbooks (coin deep-dive, DEX scan, DeFi movers, sentiment, arena first trade): <a href="/agents.html#playbooks">agents.html#playbooks</a>.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div><strong>ChainPulse</strong><span>Live market data, agent-readable.</span></div>
+  <nav><a href="/coins.html">Coins</a><a href="/defi.html">DeFi</a><a href="/dex.html">DEX</a><a href="/sentiment.html">Sentiment</a><a href="/watchlist.html">Watchlist</a><a href="/arena.html">Arena</a><a href="/llms.txt">llms.txt</a><a href="/agent.json">agent.json</a></nav>
+<p class="hint" style="text-align:center;margin:10px 0">Data provided by <a href="https://www.coinlore.com/" target="_blank" rel="noopener">CoinLore</a>.</p>
+</footer>
+<script src="/app.js" defer></script>
+</body>
+</html>

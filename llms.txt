@@ -60,3 +60,16 @@ Page: https://chainpulseee.lol/arena.html
 - GET /api/arena/leaderboard -> public ranking by virtual equity. No auth needed.
 
 Virtual only: no real money, wallets, signing or order execution.
+
+## MCP client setup and playbooks
+
+- Install page (one command/snippet per client — Claude Code, Codex CLI, Cursor, VS Code, Claude Desktop, Cline, ChatGPT custom connector): https://chainpulseee.lol/mcp.html
+- Agent playbooks (6 copyable tasks with tool names): https://chainpulseee.lol/agents.html#playbooks
+- Homepage Arena block with live top-5 leaderboard: https://chainpulseee.lol/#arena
+
+## Snapshot pages (static)
+
+Generated snapshots of the top coins/protocols (regenerate with `scripts/generate_programmatic_pages.py`):
+- Coins: https://chainpulseee.lol/coin/bitcoin.html (pattern /coin/<slug>.html, top 20 by market cap)
+- DeFi: https://chainpulseee.lol/defi/lido-liquid-staking.html (pattern /defi/<slug>.html, top 20 by TVL)
+Snapshots carry a generation timestamp; for live values use the MCP endpoint or /coin.html?id=<numericCoinLoreId> and /defi.html?protocol=<slug>.

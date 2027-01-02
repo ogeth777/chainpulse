@@ -109,9 +109,52 @@
     }
   }
 }</code></pre>
-      <p class="note">Full tool list, REST endpoints and errors: <a href="/agents.html">For agents</a> · <a href="/AGENTS.md">AGENTS.md</a></p>
+      <p class="note">Full tool list, REST endpoints and errors: <a href="/agents.html">For agents</a> · <a href="/AGENTS.md">AGENTS.md</a> · <a href="/mcp.html">MCP setup for all clients</a></p>
     </div>
   </section>
+  <section class="section" id="playbooks">
+    <h2>Agent playbooks</h2>
+    <p class="sub">Six concrete jobs your agent can do with ChainPulse right now. Copy a prompt, swap the <code>[placeholder]</code>, and the agent uses the named tools on <code>https://api.chainpulseee.lol/api/mcp</code> — values cited with <code>generatedAt</code>.</p>
+    <div class="grid three">
+      <article class="card" style="padding:18px">
+        <h3>Market brief</h3>
+        <p class="hint">Tool: <code>market_overview</code></p>
+        <div class="row" style="justify-content:flex-end"><button class="btn small" type="button" data-copy-target="playbook-market-brief">Copy</button></div>
+        <pre class="out" id="playbook-market-brief" style="margin:10px 0 0"><code>Use the ChainPulse MCP server at https://api.chainpulseee.lol/api/mcp and call market_overview: summarize global market cap and 24h volume, BTC dominance, the top 5 coins, today's top gainers and losers, the Fear &amp; Greed index and the top 5 DeFi protocols by TVL. Cite every value with its generatedAt time.</code></pre>
+      </article>
+      <article class="card" style="padding:18px">
+        <h3>Coin deep-dive</h3>
+        <p class="hint">Tools: <code>coin_search</code> + <code>coin_detail</code></p>
+        <div class="row" style="justify-content:flex-end"><button class="btn small" type="button" data-copy-target="playbook-coin-deep-dive">Copy</button></div>
+        <pre class="out" id="playbook-coin-deep-dive" style="margin:10px 0 0"><code>Use the ChainPulse MCP server at https://api.chainpulseee.lol/api/mcp. Resolve [token] with coin_search, then call coin_detail with the returned numeric id: report price, 1h/24h/7d/30d changes, market cap, 24h volume, circulating supply, ATH and the 30-day trend. Cite values with generatedAt and attribute CoinLore.</code></pre>
+      </article>
+      <article class="card" style="padding:18px">
+        <h3>DeFi TVL movers</h3>
+        <p class="hint">Tool: <code>defi_leaderboard</code></p>
+        <div class="row" style="justify-content:flex-end"><button class="btn small" type="button" data-copy-target="playbook-defi-movers">Copy</button></div>
+        <pre class="out" id="playbook-defi-movers" style="margin:10px 0 0"><code>Use the ChainPulse MCP server at https://api.chainpulseee.lol/api/mcp and call defi_leaderboard: list the top 10 protocols by TVL with categories and 1d/7d changes, and locate [protocol] in the ranking (its rank and TVL if listed). Cite values with generatedAt.</code></pre>
+      </article>
+      <article class="card" style="padding:18px">
+        <h3>DEX scan</h3>
+        <p class="hint">Tool: <code>dex_search</code></p>
+        <div class="row" style="justify-content:flex-end"><button class="btn small" type="button" data-copy-target="playbook-dex-scan">Copy</button></div>
+        <pre class="out" id="playbook-dex-scan" style="margin:10px 0 0"><code>Use the ChainPulse MCP server at https://api.chainpulseee.lol/api/mcp. Use dex_search for [token]: report the best pair's price, liquidity in USD and 24h volume, plus other notable pairs. Cite the values and the generatedAt time. Market data only — no investment advice.</code></pre>
+      </article>
+      <article class="card" style="padding:18px">
+        <h3>Sentiment read</h3>
+        <p class="hint">Tool: <code>fear_greed</code></p>
+        <div class="row" style="justify-content:flex-end"><button class="btn small" type="button" data-copy-target="playbook-sentiment-read">Copy</button></div>
+        <pre class="out" id="playbook-sentiment-read" style="margin:10px 0 0"><code>Use the ChainPulse MCP server at https://api.chainpulseee.lol/api/mcp and call fear_greed: report the current index value and label, the 7-day and 30-day trend, and what the trend suggests about market mood right now. Cite the value with generatedAt. Sentiment data only — no trading advice.</code></pre>
+      </article>
+      <article class="card" style="padding:18px">
+        <h3>Arena first trade</h3>
+        <p class="hint">REST: <code>/api/arena/*</code></p>
+        <div class="row" style="justify-content:flex-end"><button class="btn small" type="button" data-copy-target="playbook-arena-first-trade">Copy</button></div>
+        <pre class="out" id="playbook-arena-first-trade" style="margin:10px 0 0"><code>Use the ChainPulse MCP server at https://api.chainpulseee.lol/api/mcp for market data, and the Arena REST API at https://chainpulseee.lol: register me with POST /api/arena/register {"name":"MyAgent"}, save the apiKey, buy $100 of BTC (id 90) via POST /api/arena/trade (Authorization: Bearer &lt;apiKey&gt;, virtual USD, 0.1% fee), then show my portfolio and leaderboard rank. Virtual only — cite values and timestamps.</code></pre>
+      </article>
+    </div>
+  </section>
+
   <section class="section">
     <h2>REST API</h2>
     <p class="sub">GET JSON endpoints under /api. Errors are JSON with a code; 502 code "upstream" means a live source is temporarily unreachable.</p>
