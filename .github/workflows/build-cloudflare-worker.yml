@@ -6,9 +6,25 @@ on:
     paths:
       - "worker.js"
       - "src/**"
+      - "scripts/**"
       - "package.json"
+      - "package-lock.json"
       - "wrangler.toml"
       - ".github/workflows/build-cloudflare-worker.yml"
+      - "*.html"
+      - "*.js"
+      - "*.css"
+      - "*.txt"
+      - "*.xml"
+      - "AGENTS.md"
+      - "agent.json"
+      - "glama.json"
+      - "openapi.json"
+      - "server.json"
+      - "coin/**"
+      - "defi/**"
+      - ".well-known/**"
+      - "skills/**"
   workflow_dispatch:
 
 permissions:
@@ -25,7 +41,11 @@ jobs:
         with:
           node-version: 22
       - name: Install pinned dependencies
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
+      - name: Verify embedded assets are in sync
+        run: npm run check:worker
+      - name: Run tests
+        run: npm test
       - name: Bundle Cloudflare Worker
         run: npm run build
       - name: Verify DNA adapter is bundled

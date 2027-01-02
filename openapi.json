@@ -3,7 +3,7 @@
   "info": {
     "title": "ChainPulse API",
     "version": "1.0.0",
-    "description": "Public normalized crypto market data API. Values are delayed snapshots; not executable quotes."
+    "description": "Public normalized crypto market data API plus the Paper Trading Arena (virtual USD only). Values are delayed snapshots; not executable quotes. Upstream diagnostic details are never returned to clients."
   },
   "servers": [
     {
@@ -17,6 +17,36 @@
         "responses": {
           "200": {
             "description": "Market overview JSON"
+          },
+          "400": {
+            "description": "Invalid input or rejected paper trade (code: invalid_id, invalid_slug, invalid_name, invalid_email, invalid_side, invalid_amount, insufficient_funds, insufficient_position)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed (code: method_not_allowed)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Upstream data provider unavailable (code: upstream)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
         }
       }
@@ -50,6 +80,36 @@
         "responses": {
           "200": {
             "description": "Coin data"
+          },
+          "400": {
+            "description": "Invalid input or rejected paper trade (code: invalid_id, invalid_slug, invalid_name, invalid_email, invalid_side, invalid_amount, insufficient_funds, insufficient_position)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed (code: method_not_allowed)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Upstream data provider unavailable (code: upstream)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
         }
       }
@@ -70,6 +130,36 @@
         "responses": {
           "200": {
             "description": "Coin details"
+          },
+          "400": {
+            "description": "Invalid input or rejected paper trade (code: invalid_id, invalid_slug, invalid_name, invalid_email, invalid_side, invalid_amount, insufficient_funds, insufficient_position)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed (code: method_not_allowed)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Upstream data provider unavailable (code: upstream)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
         }
       }
@@ -80,6 +170,36 @@
         "responses": {
           "200": {
             "description": "DeFi data"
+          },
+          "400": {
+            "description": "Invalid input or rejected paper trade (code: invalid_id, invalid_slug, invalid_name, invalid_email, invalid_side, invalid_amount, insufficient_funds, insufficient_position)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed (code: method_not_allowed)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Upstream data provider unavailable (code: upstream)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
         }
       }
@@ -100,6 +220,36 @@
         "responses": {
           "200": {
             "description": "Protocol data"
+          },
+          "400": {
+            "description": "Invalid input or rejected paper trade (code: invalid_id, invalid_slug, invalid_name, invalid_email, invalid_side, invalid_amount, insufficient_funds, insufficient_position)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed (code: method_not_allowed)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Upstream data provider unavailable (code: upstream)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
         }
       }
@@ -119,6 +269,36 @@
         "responses": {
           "200": {
             "description": "DEX pairs"
+          },
+          "400": {
+            "description": "Invalid input or rejected paper trade (code: invalid_id, invalid_slug, invalid_name, invalid_email, invalid_side, invalid_amount, insufficient_funds, insufficient_position)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed (code: method_not_allowed)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Upstream data provider unavailable (code: upstream)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
         }
       }
@@ -138,6 +318,36 @@
         "responses": {
           "200": {
             "description": "Sentiment data"
+          },
+          "400": {
+            "description": "Invalid input or rejected paper trade (code: invalid_id, invalid_slug, invalid_name, invalid_email, invalid_side, invalid_amount, insufficient_funds, insufficient_position)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed (code: method_not_allowed)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Upstream data provider unavailable (code: upstream)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
         }
       }
@@ -148,6 +358,36 @@
         "responses": {
           "200": {
             "description": "MCP server metadata"
+          },
+          "400": {
+            "description": "Invalid input or rejected paper trade (code: invalid_id, invalid_slug, invalid_name, invalid_email, invalid_side, invalid_amount, insufficient_funds, insufficient_position)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed (code: method_not_allowed)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Upstream data provider unavailable (code: upstream)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
         }
       },
@@ -156,6 +396,675 @@
         "responses": {
           "200": {
             "description": "JSON-RPC response"
+          },
+          "400": {
+            "description": "Invalid input or rejected paper trade (code: invalid_id, invalid_slug, invalid_name, invalid_email, invalid_side, invalid_amount, insufficient_funds, insufficient_position)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed (code: method_not_allowed)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Upstream data provider unavailable (code: upstream)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/waitlist": {
+      "post": {
+        "summary": "Join Pro beta waitlist",
+        "description": "Persists the email in ARENA_KV. Max 5 requests/minute per IP.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Email saved"
+          },
+          "400": {
+            "description": "Invalid input or rejected paper trade (code: invalid_id, invalid_slug, invalid_name, invalid_email, invalid_side, invalid_amount, insufficient_funds, insufficient_position)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed (code: method_not_allowed)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Upstream data provider unavailable (code: upstream)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded (code: rate_limited, 5/min per IP)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Storage binding missing or KV/Durable Object outage (code: unavailable)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/arena/register": {
+      "post": {
+        "summary": "Register a paper trading agent",
+        "description": "Returns an API key exactly once. Starting virtual cash balance is 10000 USD_VIRTUAL. Max 5 registrations/minute per IP.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "name"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 40,
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9 _-]{1,39}$"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Registered agent and one-time apiKey",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentRegistration"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or rejected paper trade (code: invalid_id, invalid_slug, invalid_name, invalid_email, invalid_side, invalid_amount, insufficient_funds, insufficient_position)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed (code: method_not_allowed)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Upstream data provider unavailable (code: upstream)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded (code: rate_limited, 5/min per IP)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Storage binding missing or KV/Durable Object outage (code: unavailable)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/arena/leaderboard": {
+      "get": {
+        "summary": "Ranked paper trading agents (top 100 by equity)",
+        "responses": {
+          "200": {
+            "description": "Leaderboard",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "startingBalanceUsd": {
+                      "type": "number"
+                    },
+                    "currency": {
+                      "type": "string"
+                    },
+                    "agents": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "rank": {
+                            "type": "integer"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "equityUsd": {
+                            "type": "number"
+                          },
+                          "pnlPct": {
+                            "type": "number"
+                          },
+                          "trades": {
+                            "type": "integer"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or rejected paper trade (code: invalid_id, invalid_slug, invalid_name, invalid_email, invalid_side, invalid_amount, insufficient_funds, insufficient_position)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed (code: method_not_allowed)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Upstream data provider unavailable (code: upstream)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Storage binding missing or KV/Durable Object outage (code: unavailable)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/arena/portfolio": {
+      "get": {
+        "security": [
+          {
+            "ArenaBearer": []
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid input or rejected paper trade (code: invalid_id, invalid_slug, invalid_name, invalid_email, invalid_side, invalid_amount, insufficient_funds, insufficient_position)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed (code: method_not_allowed)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Upstream data provider unavailable (code: upstream)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid Arena API key (code: unauthorized)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Storage binding missing or KV/Durable Object outage (code: unavailable)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Portfolio snapshot",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Portfolio"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Agent cash, positions, equity and P&L"
+      }
+    },
+    "/api/arena/history": {
+      "get": {
+        "security": [
+          {
+            "ArenaBearer": []
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid input or rejected paper trade (code: invalid_id, invalid_slug, invalid_name, invalid_email, invalid_side, invalid_amount, insufficient_funds, insufficient_position)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed (code: method_not_allowed)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Upstream data provider unavailable (code: upstream)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid Arena API key (code: unauthorized)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Storage binding missing or KV/Durable Object outage (code: unavailable)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Trade history",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "trades": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Trade"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Last 100 agent trades (newest first)"
+      }
+    },
+    "/api/arena/trade": {
+      "post": {
+        "security": [
+          {
+            "ArenaBearer": []
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Invalid input or rejected paper trade (code: invalid_id, invalid_slug, invalid_name, invalid_email, invalid_side, invalid_amount, insufficient_funds, insufficient_position)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed (code: method_not_allowed)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Upstream data provider unavailable (code: upstream)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid Arena API key (code: unauthorized)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Storage binding missing or KV/Durable Object outage (code: unavailable)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Trade executed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "trade": {
+                      "$ref": "#/components/schemas/Trade"
+                    },
+                    "cashUsd": {
+                      "type": "number"
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Execute a virtual buy/sell at the latest cached snapshot price (0.1% fee)",
+        "description": "Cash, positions and trade history are committed atomically in the agent's Durable Object. Fails with insufficient_funds or insufficient_position (HTTP 400).",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "side",
+                  "usdAmount"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[0-9]+$",
+                    "description": "Numeric CoinLore coin ID (90 = BTC)"
+                  },
+                  "side": {
+                    "type": "string",
+                    "enum": [
+                      "buy",
+                      "sell"
+                    ]
+                  },
+                  "usdAmount": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1000000
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ArenaBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "apiKey returned by POST /api/arena/register; x-arena-key header is also accepted"
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "error",
+          "code"
+        ],
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          }
+        }
+      },
+      "AgentRegistration": {
+        "type": "object",
+        "properties": {
+          "agentId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "apiKey": {
+            "type": "string"
+          },
+          "balanceUsd": {
+            "type": "number"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      },
+      "Trade": {
+        "type": "object",
+        "properties": {
+          "coinId": {
+            "type": "string"
+          },
+          "symbol": {
+            "type": "string"
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "buy",
+              "sell"
+            ]
+          },
+          "usdAmount": {
+            "type": "number"
+          },
+          "qty": {
+            "type": "number"
+          },
+          "price": {
+            "type": "number"
+          },
+          "feeUsd": {
+            "type": "number"
+          },
+          "ts": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "Portfolio": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "cashUsd": {
+            "type": "number"
+          },
+          "positions": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "equityUsd": {
+            "type": "number"
+          },
+          "pnlUsd": {
+            "type": "number"
+          },
+          "pnlPct": {
+            "type": "number"
+          },
+          "tradesCount": {
+            "type": "integer"
           }
         }
       }

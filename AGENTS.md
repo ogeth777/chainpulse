@@ -42,8 +42,16 @@ CoinLore coin ids are **numeric** (90 = Bitcoin, 80 = Ethereum). Protocol slugs 
 
 ## Errors and notes
 
-- HTTP 502 with `"code":"upstream"` = a source is temporarily unreachable → retry shortly.
-- HTTP 400 = invalid id/slug.
+All errors return JSON `{ "error": "...", "code": "..." }`; upstream diagnostic details are never exposed to clients.
+
+- HTTP 400 = invalid input (`invalid_id`, `invalid_slug`, `invalid_name`, `invalid_email`, `invalid_side`, `invalid_amount`) or rejected paper trade (`insufficient_funds`, `insufficient_position`).
+- HTTP 401 `unauthorized` = missing or invalid Arena API key.
+- HTTP 404 `not_found` = unknown coin or endpoint.
+- HTTP 405 `method_not_allowed` = wrong HTTP method.
+- HTTP 429 `rate_limited` = registration/waitlist limit (5/min per IP).
+- HTTP 502 `upstream` = a data source is temporarily unreachable → retry shortly.
+- HTTP 503 `unavailable` = Arena/waitlist storage binding missing or KV/Durable Object outage (no in-memory fallback).
+- MCP tool failures return `result.isError: true` (not JSON-RPC `-32603`).
 - Verify DEX contract addresses yourself before any trading action.
 - Attribution: when showing coin data, visibly link “Data provided by
   [CoinLore](https://www.coinlore.com/)”.

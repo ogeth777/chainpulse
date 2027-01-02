@@ -13,7 +13,13 @@
         "/api/defi",
         "/api/protocol",
         "/api/dex",
-        "/api/sentiment"
+        "/api/sentiment",
+        "/api/waitlist",
+        "/api/arena/register",
+        "/api/arena/leaderboard",
+        "/api/arena/portfolio",
+        "/api/arena/history",
+        "/api/arena/trade"
       ]
     },
     "mcp": {
@@ -28,6 +34,16 @@
         "dex_search"
       ]
     }
+  },
+  "error_catalog": {
+    "400": ["invalid_id", "invalid_slug", "invalid_name", "invalid_email", "invalid_side", "invalid_amount", "insufficient_funds", "insufficient_position"],
+    "401": ["unauthorized"],
+    "404": ["not_found"],
+    "405": ["method_not_allowed"],
+    "429": ["rate_limited"],
+    "502": ["upstream"],
+    "503": ["unavailable"],
+    "mcp_tool_errors": "result.isError: true (not JSON-RPC -32603)"
   },
   "documentation": "https://chainpulseee.lol/llms.txt",
   "skill": "https://chainpulseee.lol/skills/chainpulse/SKILL.md"

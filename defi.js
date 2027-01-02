@@ -1,5 +1,6 @@
 const $ = (s, el) => (el || document).querySelector(s);
 const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const safeUrl = (v) => { try { const u = new URL(String(v)); return u.protocol === 'https:' ? esc(u.href) : null; } catch (e) { return null; } };
 function fmtUsd(v) { if (v == null || !Number.isFinite(v)) return '—'; const a = Math.abs(v); if (a >= 1e12) return '$' + (v / 1e12).toFixed(2) + 'T'; if (a >= 1e9) return '$' + (v / 1e9).toFixed(2) + 'B'; if (a >= 1e6) return '$' + (v / 1e6).toFixed(2) + 'M'; if (a >= 1e3) return '$' + (v / 1e3).toFixed(1) + 'K'; if (a >= 1) return '$' + v.toFixed(2); if (a >= 0.01) return '$' + v.toFixed(4); return '$' + v.toFixed(6); }
 const pctHtml = (v) => (v == null || !Number.isFinite(v)) ? '<span class="muted">—</span>' : '<span class="' + (v >= 0 ? 'up' : 'down') + '">' + (v >= 0 ? '▲' : '▼') + ' ' + Math.abs(v).toFixed(2) + '%</span>';
 function sparkline(values, w, h) { const vals = (values || []).filter((v) => v != null && Number.isFinite(v)); if (vals.length < 2) return '<p class="hint">Not enough data yet.</p>'; const width = w || 560, height = h || 120, pad = 6; const min = Math.min.apply(null, vals), max = Math.max.apply(null, vals), range = (max - min) || 1; const pts = vals.map((v, i) => (pad + (i * (width - pad * 2)) / (vals.length - 1)).toFixed(1) + ',' + (height - pad - ((v - min) / range) * (height - pad * 2)).toFixed(1)).join(' '); return '<svg class="chart" viewBox="0 0 ' + width + ' ' + height + '" role="img" aria-label="TVL chart"><polygon class="area" points="' + pad + ',' + (height - pad) + ' ' + pts + ' ' + (width - pad) + ',' + (height - pad) + '"/><polyline class="line" points="' + pts + '"/></svg>'; }
@@ -34,7 +35,7 @@ async function renderProtocol(slug) {
       (p.description ? '<p style="color:var(--muted);line-height:1.65;margin-top:12px;max-width:760px">' + esc(p.description) + '</p>' : '') +
       '<div class="panel" style="margin-top:18px"><h3>TVL history</h3>' + sparkline((p.series || []).map((s) => s.tvl), 760, 180) + '</div>' +
       '<h3 style="margin-top:22px">TVL by chain</h3>' + barRows(p.chains || [], 'chain', 'tvl', fmtUsd) +
-      (p.url ? '<div class="cta"><a class="btn small" href="' + esc(p.url) + '" target="_blank" rel="noopener">Protocol website ↗</a></div>' : '');
+      (safeUrl(p.url) ? '<div class="cta"><a class="btn small" href="' + safeUrl(p.url) + '" target="_blank" rel="noopener">Protocol website ↗</a></div>' : '');
   } catch (e) {
     box.innerHTML = '<p class="hint">Could not load protocol “' + esc(slug) + '”. Check the slug (for example <code>lido</code> or <code>aave-v3</code>) or try again in a moment.</p>';
   }
