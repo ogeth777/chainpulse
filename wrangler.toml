@@ -27,4 +27,4 @@ class_name = "ArenaAgent"
 
 [[migrations]]
 tag = "v1"
-new_classes = ["ArenaAgent"]
+new_sqlite_classes = ["ArenaAgent"]
