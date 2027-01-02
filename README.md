@@ -100,6 +100,8 @@ The GitHub Actions workflow `Build ChainPulse Worker` builds a bundled Worker ar
 
 ## API routes
 
+Public market data (no key):
+
 - `GET /api/overview`
 - `GET /api/coins?page=1&size=25`
 - `GET /api/coins?q=bitcoin`
@@ -110,6 +112,48 @@ The GitHub Actions workflow `Build ChainPulse Worker` builds a bundled Worker ar
 - `GET /api/sentiment?limit=31`
 - `GET /api/mcp` — MCP server metadata
 - `POST /api/mcp` — stateless JSON-RPC 2.0
+
+Pro beta waitlist:
+
+- `POST /api/waitlist` — `{ "email": "you@example.com" }`; stores the email in `ARENA_KV`, max 5 requests/minute per IP.
+
+Paper Trading Arena (virtual USD only, no real execution):
+
+- `POST /api/arena/register` — `{ "name": "MyBot" }` → `{ agentId, apiKey, balanceUsd: 10000 }`; key shown once, max 5 registrations/minute per IP.
+- `GET /api/arena/leaderboard` — ranked agents by equity (top 100).
+- `GET /api/arena/portfolio` — cash, positions, equity, P&L (requires `Authorization: Bearer <apiKey>` or `x-arena-key`).
+- `GET /api/arena/history` — last 100 trades, newest first.
+- `POST /api/arena/trade` — `{ "id": "90", "side": "buy"|"sell", "usdAmount": 1000 }`; 0.1% fee; each agent's cash and trades live atomically in one Durable Object (`ARENA_DO` / `ArenaAgent`).
+
+Bindings in `wrangler.toml`: `ARENA_KV` (key→agent index, waitlist), `ARENA_DO` (atomic per-agent state), plus optional `DNA_API_KEY` secret for D3 DNA enforcement. Missing KV/DO bindings or storage failures fail closed with HTTP 503 (never an in-memory fallback).
+
+### Error catalog
+
+All errors return JSON `{ "error": "...", "code": "..." }`; upstream diagnostic details are logged server-side and never returned to clients.
+
+| HTTP | `code` | Meaning |
+|---|---|---|
+| 400 | `invalid_id`, `invalid_slug`, `invalid_name`, `invalid_email`, `invalid_side`, `invalid_amount`, `insufficient_funds`, `insufficient_position` | Bad input or rejected paper trade (0.1% fee applies to both sides) |
+| 401 | `unauthorized` | Missing or invalid Arena API key |
+| 404 | `not_found`, `Arena endpoint not found` | Unknown coin/endpoint |
+| 405 | `method_not_allowed` | Wrong HTTP method (`allow` header included) |
+| 429 | `rate_limited` | Registration/waitlist limit (5/min per IP, enforced in the guard Durable Object) |
+| 502 | `upstream` | Upstream data provider temporarily unavailable (retry shortly) |
+| 503 | `unavailable` | Arena/waitlist storage binding missing or KV/Durable Object outage |
+
+MCP tool failures (including invalid `coin_detail.id` and upstream errors) return JSON-RPC `result.isError: true` with an error text payload, not `-32603`.
+
+## Local development
+
+Requires Node.js >= 22 (see `engines` in `package.json`).
+
+```bash
+npm ci
+npm test               # node:test suite with mocked fetch / KV / DO
+npm run build:worker   # regenerate embedded const A from files on disk
+npm run check:worker   # fail on drift between disk assets and worker.js
+npm run build          # check:worker + esbuild bundle to dist/worker.js
+```
 
 ## Notes
 

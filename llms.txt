@@ -27,7 +27,7 @@ Base URL: https://api.chainpulseee.lol
 - GET /api/dex?q=PEPE — DEX pairs for a token search; no q returns trending boosts.
 - GET /api/sentiment?limit=31 — Fear & Greed current + history, plus global market stats.
 
-Errors: JSON { error, code }. HTTP 400 code invalid_id/invalid_slug for bad parameters; HTTP 502 code upstream when a live source is temporarily unreachable (retry shortly).
+Errors: JSON { error, code }; upstream diagnostic details are never returned. HTTP 400 (invalid_id, invalid_slug, invalid_name, invalid_email, invalid_side, invalid_amount, insufficient_funds, insufficient_position), 401 (unauthorized), 404 (not_found), 405 (method_not_allowed), 429 (rate_limited, 5/min per IP), 502 (upstream — live source temporarily unreachable, retry shortly), 503 (unavailable — Arena/waitlist storage binding missing or KV/Durable Object outage). MCP tool failures return result.isError: true.
 
 ## MCP server
 
